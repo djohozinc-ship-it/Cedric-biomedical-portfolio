@@ -6,6 +6,7 @@ import { faArrowLeft, faCodeBranch, faImages, faMicrochip, faLaptopCode, faLight
 import PremiumMediaGallery from './PremiumMediaGallery';
 import '../assets/styles/ProjectDetails.scss';
 import { Tr, useLanguage } from '../i18n/LanguageContext';
+import { projectTranslations } from '../i18n/projectTexts';
 
 // Libellés de l'interface des fiches projet (le contenu des projets reste en français tant qu'il n'est pas traduit).
 const L: Record<string, Tr> = {
@@ -164,7 +165,37 @@ function ProjectDetails() {
     }, []);
 
     const slug = hash.startsWith('#/project/') ? hash.replace('#/project/', '').split('?')[0] : '';
-    const project = useMemo(() => projects.find((item) => item.slug === slug), [slug]);
+    const baseProject = useMemo(() => projects.find((item) => item.slug === slug), [slug]);
+    const { lang } = useLanguage();
+
+    // Fiche dans la langue choisie : chaque champ traduit remplace le français, sinon le français est conservé.
+    const project = useMemo(() => {
+        if (!baseProject) return undefined;
+        const tx = projectTranslations[lang]?.[baseProject.slug];
+        if (!tx) return baseProject;
+        const list = (translated: string[] | undefined, original: string[]) =>
+            translated && translated.length === original.length ? translated : original;
+        return {
+            ...baseProject,
+            title: tx.title ?? baseProject.title,
+            category: tx.category ?? baseProject.category,
+            summary: tx.summary ?? baseProject.summary,
+            description: tx.description ?? baseProject.description,
+            context: tx.context ?? baseProject.context,
+            problem: tx.problem ?? baseProject.problem,
+            solution: tx.solution ?? baseProject.solution,
+            architecture: tx.architecture ?? baseProject.architecture,
+            role: tx.role ?? baseProject.role,
+            hardware: list(tx.hardware, baseProject.hardware),
+            software: list(tx.software, baseProject.software),
+            results: list(tx.results, baseProject.results),
+            technologies: list(tx.technologies, baseProject.technologies),
+            features: list(tx.features, baseProject.features),
+            media: baseProject.media?.map((m, i) => ({ ...m, alt: tx.mediaAlts?.[i] ?? m.alt })),
+            videos: baseProject.videos?.map((v, i) => ({ ...v, title: tx.videoTitles?.[i] ?? v.title, label: tx.videoLabels?.[i] ?? v.label })),
+            links: baseProject.links?.map((l, i) => ({ ...l, label: tx.linkLabels?.[i] ?? l.label })),
+        };
+    }, [baseProject, lang]);
 
     if (!project) {
         return <main className="project-details-page"><button className="project-back" onClick={() => { window.location.hash = '#projects'; }}><FontAwesomeIcon icon={faArrowLeft} /> {t(L.back)}</button><div className="project-not-found"><h1>{t(L.notFound)}</h1><p>{t(L.notFoundText)}</p></div></main>;

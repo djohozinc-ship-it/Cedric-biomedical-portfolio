@@ -6,6 +6,7 @@ import HeroVideo from './components/HeroVideo';
 import Project from "./components/Project";
 import FadeIn from './components/FadeIn';
 import { LanguageProvider, Tr, useLanguage } from './i18n/LanguageContext';
+import { projectTranslations } from './i18n/projectTexts';
 import './index.scss';
 import './assets/styles/FichesPropres.scss';
 
@@ -103,7 +104,7 @@ const PROJECT_TITLES: Record<string, Tr> = {
 };
 
 function AppContent() {
-    const { t } = useLanguage();
+    const { t, lang } = useLanguage();
     const [mode, setMode] = useState<string>(() => {
         try {
             return window.localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
@@ -120,8 +121,10 @@ function AppContent() {
     useEffect(() => {
         const slug = hash.startsWith('#/project/') ? hash.replace('#/project/', '').split('?')[0] : '';
         const name = PROJECT_TITLES[slug];
-        document.title = name ? `${t(name)} | Cédric Djohozin` : t(SITE_TITLE);
-    }, [hash, t]);
+        const translated = projectTranslations[lang]?.[slug]?.title;
+        const title = translated ?? (name ? t(name) : '');
+        document.title = title ? `${title} | Cédric Djohozin` : t(SITE_TITLE);
+    }, [hash, t, lang]);
 
     const handleModeChange = () => {
         const next = mode === 'dark' ? 'light' : 'dark';
