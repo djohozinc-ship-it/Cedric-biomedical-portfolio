@@ -4,6 +4,9 @@
   --ct-muted: rgba(242, 244, 248, .72);
   --ct-line: rgba(255, 255, 255, .16);
   --ct-accent: #b9a6ff;
+  --ct-card: rgba(255, 255, 255, .03);
+  --ct-chip-active-bg: #f2f4f8;
+  --ct-chip-active-fg: #0d1116;
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
@@ -15,25 +18,207 @@
   --ct-muted: rgba(13, 17, 22, .72);
   --ct-line: rgba(13, 17, 22, .18);
   --ct-accent: #5000ca;
+  --ct-card: rgba(13, 17, 22, .02);
+  --ct-chip-active-bg: #0d1116;
+  --ct-chip-active-fg: #f7f8fb;
 }
-.certifications-container h1 { margin: 0 0 clamp(28px, 4vw, 48px); color: var(--ct-fg); font-size: clamp(2.2rem, 6vw, 4.8rem); line-height: 1; }
+.certifications-container h1 { margin: 0 0 clamp(24px, 3vw, 36px); color: var(--ct-fg); font-size: clamp(2.2rem, 6vw, 4.8rem); line-height: 1; }
+
+/* ---------- Bandeau de chiffres ---------- */
+.certifications-container .cert-stats { display: flex; flex-wrap: wrap; gap: 20px clamp(24px, 5vw, 64px); margin: 0 0 clamp(24px, 3vw, 36px); padding: 0; }
+.certifications-container .cert-stats > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.certifications-container .cert-stats dd { margin: 0; color: var(--ct-fg); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.certifications-container .cert-stats dt { color: var(--ct-muted); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ---------- Filtres ---------- */
+.certifications-container .cert-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(28px, 4vw, 44px); }
+.certifications-container .cert-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border: 1px solid var(--ct-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ct-fg);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.certifications-container .cert-chip:hover { border-color: var(--ct-accent); }
+.certifications-container .cert-chip[aria-pressed="true"] { background: var(--ct-chip-active-bg); border-color: var(--ct-chip-active-bg); color: var(--ct-chip-active-fg); }
+.certifications-container .cert-chip:focus-visible { outline: 2px solid var(--ct-accent); outline-offset: 3px; }
+.certifications-container .cert-chip-count { font-size: .85rem; opacity: .65; }
+
+/* ---------- Groupes et grille ---------- */
 .certifications-container .cert-group + .cert-group { margin-top: 56px; }
 .certifications-container .cert-group h3 { margin: 0 0 20px; color: var(--ct-accent); font-size: 1.35rem; }
 .certifications-container .cert-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 24px;
-  align-items: start;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.certifications-container .cert-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--ct-line); border-radius: 6px; }
-.certifications-container .cert-preview { position: relative; display: block; aspect-ratio: 4 / 3; background: rgba(127, 127, 127, .12); }
+
+/* ---------- Carte ---------- */
+.certifications-container .cert-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ct-line);
+  border-radius: 6px;
+  background: var(--ct-card);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .55s ease var(--cert-delay, 0ms), transform .55s ease var(--cert-delay, 0ms), border-color .2s ease, box-shadow .2s ease;
+}
+.certifications-container .cert-card.is-visible { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .certifications-container .cert-card.is-visible:hover {
+    transform: translateY(-3px);
+    border-color: var(--ct-accent);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+    transition-delay: 0ms, 0ms, 0ms, 0ms;
+  }
+}
+
+.certifications-container .cert-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  background: rgba(127, 127, 127, .12);
+  cursor: zoom-in;
+}
 .certifications-container .cert-preview img { position: absolute; top: 12px; left: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; }
 .certifications-container .cert-preview:focus-visible { outline: 3px solid var(--ct-accent); outline-offset: -3px; }
+
+.certifications-container .cert-year {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(13, 17, 22, .82);
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .8rem;
+  letter-spacing: .06em;
+}
+.certifications-container .cert-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(13, 17, 22, .82);
+  color: #fff;
+  font-size: .9rem;
+}
+@media (hover: hover) {
+  .certifications-container .cert-zoom { opacity: 0; transition: opacity .25s ease; }
+  .certifications-container .cert-preview:hover .cert-zoom,
+  .certifications-container .cert-preview:focus-visible .cert-zoom { opacity: 1; }
+}
+
 .certifications-container .cert-body { flex: 1; padding: 18px 20px 20px; }
-.certifications-container .cert-body h4 { margin: 0 0 8px; color: var(--ct-fg); font-size: 1.15rem; line-height: 1.3; }
 .certifications-container .cert-body p { margin: 0; line-height: 1.5; }
+.certifications-container .cert-kind { margin-bottom: 8px !important; color: var(--ct-accent); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.certifications-container .cert-body h4 { margin: 0 0 8px; color: var(--ct-fg); font-size: 1.15rem; line-height: 1.3; }
 .certifications-container .cert-issuer { color: var(--ct-fg); }
-.certifications-container .cert-meta { margin-top: 4px !important; color: var(--ct-muted); font-size: .95rem; }
+.certifications-container .cert-meta { margin-top: 4px !important; color: var(--ct-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88rem; }
+.certifications-container .cert-details { margin-top: 12px !important; padding-top: 12px; border-top: 1px solid var(--ct-line); color: var(--ct-muted); font-size: .95rem; }
+
+/* ---------- Carte « à la une » : pleine largeur, image à gauche ---------- */
+.certifications-container .cert-card--featured { grid-column: 1 / -1; flex-direction: row; }
+.certifications-container .cert-card--featured .cert-preview { flex: 0 0 46%; width: 46%; }
+.certifications-container .cert-card--featured .cert-body { display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 3.5vw, 44px); }
+.certifications-container .cert-card--featured .cert-body h4 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+@media screen and (max-width: 760px) {
+  .certifications-container .cert-card--featured { flex-direction: column; }
+  .certifications-container .cert-card--featured .cert-preview { flex: none; width: 100%; }
+}
+
+/* ---------- Visionneuse (rendue dans <body>, donc hors de .certifications-container) ---------- */
+.cert-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: rgba(5, 7, 10, .95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: certFade .25s ease;
+  color: #fff;
+}
+.cert-viewer-top { display: flex; align-items: center; justify-content: space-between; padding: 14px clamp(14px, 3vw, 32px); }
+.cert-viewer-count { color: rgba(255, 255, 255, .75); font-size: .95rem; letter-spacing: .06em; }
+.cert-viewer-actions { display: flex; gap: 10px; }
+.cert-viewer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  font-size: 1.05rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.cert-viewer-btn:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .6); }
+.cert-viewer-btn:focus-visible { outline: 2px solid #cdbfff; outline-offset: 3px; }
+.cert-viewer .cert-prev, .cert-viewer .cert-next { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; }
+.cert-viewer .cert-prev { left: clamp(10px, 2.5vw, 32px); }
+.cert-viewer .cert-next { right: clamp(10px, 2.5vw, 32px); }
+.cert-viewer-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 clamp(64px, 9vw, 120px) clamp(16px, 3vw, 32px);
+}
+.cert-viewer-stage img {
+  max-width: 100%;
+  max-height: calc(100vh - 210px);
+  max-height: calc(100dvh - 210px);
+  object-fit: contain;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+  animation: certZoomIn .35s cubic-bezier(.2, .7, .2, 1);
+}
+.cert-viewer-stage figcaption { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.cert-viewer-kind { color: #cdbfff; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.cert-viewer-title { color: #fff; font-size: 1.15rem; font-weight: 600; }
+.cert-viewer-sub { color: rgba(255, 255, 255, .72); font-size: .95rem; }
+@media screen and (max-width: 640px) {
+  .cert-viewer-stage { padding-left: 12px; padding-right: 12px; padding-bottom: 76px; }
+  .cert-viewer .cert-prev, .cert-viewer .cert-next { top: auto; bottom: 18px; transform: none; width: 42px; height: 42px; }
+}
+@keyframes certFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes certZoomIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+
+/* ---------- Mouvement réduit : pas d'animation, contenu visible d'emblée ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .certifications-container .cert-card { opacity: 1; transform: none; transition: none; }
+  .certifications-container .cert-card.is-visible:hover { transform: none; }
+  .cert-viewer, .cert-viewer-stage img { animation: none; }
+}
