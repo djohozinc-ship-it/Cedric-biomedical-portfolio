@@ -1,0 +1,71 @@
+import { Tr } from '../i18n/LanguageContext';
+
+export type EventPhoto = { file: string; caption: Tr };   // fichier dans public/images/events/
+export type PortfolioEvent = {
+  id: string;
+  title: Tr;
+  date: Tr;
+  description: Tr;
+  video?: { file: string; poster: string; caption: Tr };    // fichiers dans public/videos/
+  photos: EventPhoto[];
+};
+
+const p = (file: string, fr: string, en: string, tr: string, zh: string, ru: string): EventPhoto => ({ file, caption: { fr, en, tr, zh, ru } });
+
+export const portfolioEvents: PortfolioEvent[] = [
+  {
+    id: 'usst',
+    title: { fr: 'Activité scientifique avec l’USST sur un prototype biomédical', en: 'Scientific activity with USST on a biomedical prototype', tr: 'USST ile biyomedikal prototip üzerine bilimsel etkinlik', zh: '与上海理工大学（USST）开展的生物医学样机科研活动', ru: 'Научная работа с USST над биомедицинским прототипом' },
+    date: { fr: '2026 · deux semaines', en: '2026 · two weeks', tr: '2026 · iki hafta', zh: '2026年 · 两周', ru: '2026 · две недели' },
+    description: {
+      fr: 'Participation volontaire pendant deux semaines à une activité scientifique menée avec l’University of Shanghai for Science and Technology (USST), en collaboration avec le département de Génie Biomédical de l’École Polytechnique d’Abomey-Calavi (EPAC). Formation à l’utilisation d’un prototype biomédical, collecte de données physiologiques (signal PPG, taille, poids et pression artérielle) et transmission des données pour leur traitement et l’amélioration du prototype.',
+      en: 'Two weeks of voluntary participation in a scientific activity run with the University of Shanghai for Science and Technology (USST), in collaboration with the Biomedical Engineering department of the Polytechnic School of Abomey-Calavi (EPAC). Training on the use of a biomedical prototype, collection of physiological data (PPG signal, height, weight and blood pressure), and transfer of the data for processing and to improve the prototype.',
+      tr: 'University of Shanghai for Science and Technology (USST) ile, Abomey-Calavi Politeknik Okulu (EPAC) Biyomedikal Mühendisliği bölümü iş birliğiyle yürütülen bilimsel etkinliğe iki hafta gönüllü katılım. Biyomedikal bir prototipin kullanımı eğitimi, fizyolojik verilerin (PPG sinyali, boy, kilo ve kan basıncı) toplanması ve işlenmesi ile prototipin geliştirilmesi için verilerin iletilmesi.',
+      zh: '自愿参加为期两周的科研活动，该活动由上海理工大学（USST）与阿波美卡拉维理工学院（EPAC）生物医学工程系合作开展。接受生物医学样机使用培训，采集生理数据（PPG信号、身高、体重和血压），并传送数据用于处理和样机改进。',
+      ru: 'Добровольное участие в течение двух недель в научной работе с University of Shanghai for Science and Technology (USST) совместно с кафедрой биомедицинской инженерии Политехнической школы Абомей-Калави (EPAC). Обучение работе с биомедицинским прототипом, сбор физиологических данных (сигнал ФПГ, рост, вес и артериальное давление) и передача данных для обработки и доработки прототипа.',
+    },
+    photos: [
+      p('usst-prototype.jpg', 'Prototype ouvert', 'Opened prototype', 'Açık prototip', '打开的样机', 'Прототип в открытом корпусе'),
+      p('usst-carte.jpg', 'Carte électronique du prototype', 'Prototype circuit board', 'Prototipin elektronik kartı', '样机电路板', 'Плата прототипа'),
+      p('usst-boitier.jpg', 'Électronique dans son boîtier', 'Electronics in the enclosure', 'Muhafaza içindeki elektronik', '外壳内的电子元件', 'Электроника в корпусе'),
+      p('usst-presentation.jpg', 'Présentation sur le signal PPG', 'Presentation on the PPG signal', 'PPG sinyali sunumu', 'PPG信号讲解', 'Презентация о сигнале ФПГ'),
+      p('usst-groupe.jpg', 'Moment d’échange au laboratoire', 'Group session in the lab', 'Laboratuvarda grup çalışması', '实验室交流', 'Встреча группы в лаборатории'),
+    ],
+  },
+  {
+    id: 'italian-training',
+    title: { fr: 'Formation en machine learning et impression 3D', en: 'Machine learning and 3D printing training', tr: 'Makine öğrenmesi ve 3B baskı eğitimi', zh: '机器学习与3D打印培训', ru: 'Обучение машинному обучению и 3D-печати' },
+    date: { fr: 'Novembre 2025', en: 'November 2025', tr: 'Kasım 2025', zh: '2025年11月', ru: 'Ноябрь 2025' },
+    description: {
+      fr: 'Formation sur le machine learning et l’impression 3D animée par des formateurs venus d’Italie.',
+      en: 'Training on machine learning and 3D printing led by trainers from Italy.',
+      tr: 'İtalya’dan gelen eğitmenlerin verdiği makine öğrenmesi ve 3B baskı eğitimi.',
+      zh: '由来自意大利的培训师讲授的机器学习与3D打印培训。',
+      ru: 'Обучение машинному обучению и 3D-печати, проведённое преподавателями из Италии.',
+    },
+    video: { file: 'formation-italienne.mp4', poster: 'formation-italienne-poster.jpg', caption: { fr: 'Images de l’événement (sans son)', en: 'Footage from the event (no sound)', tr: 'Etkinlikten görüntüler (sessiz)', zh: '活动影像（无声）', ru: 'Видео с мероприятия (без звука)' } },
+    photos: [
+      p('it-imprimante.jpg', 'Imprimante 3D utilisée', '3D printer used', 'Kullanılan 3B yazıcı', '使用的3D打印机', 'Используемый 3D-принтер'),
+      p('it-plateau.jpg', 'Début d’une impression', 'Start of a print', 'Baskının başlangıcı', '打印开始', 'Начало печати'),
+      p('it-impression.jpg', 'Impression en cours', 'Print in progress', 'Devam eden baskı', '打印进行中', 'Идёт печать'),
+      p('it-piece.jpg', 'Pièce imprimée', 'Printed part', 'Basılan parça', '打印成品', 'Напечатанная деталь'),
+    ],
+  },
+  {
+    id: 'nexo',
+    title: { fr: 'Système de traitement d’eau potable NEXO', en: 'NEXO drinking water treatment system', tr: 'NEXO içme suyu arıtma sistemi', zh: 'NEXO饮用水处理系统', ru: 'Система очистки питьевой воды NEXO' },
+    date: { fr: '2026', en: '2026', tr: '2026', zh: '2026年', ru: '2026' },
+    description: {
+      fr: 'Formation sur le système de traitement d’eau potable NEXO et aide à son installation.',
+      en: 'Training on the NEXO drinking water treatment system and assistance with its installation.',
+      tr: 'NEXO içme suyu arıtma sistemi eğitimi ve kurulumuna yardım.',
+      zh: '接受NEXO饮用水处理系统培训并协助安装。',
+      ru: 'Обучение работе с системой очистки питьевой воды NEXO и помощь в её установке.',
+    },
+    photos: [
+      p('nexo-installation.jpg', 'Démonstration sur l’appareil', 'Demonstration on the unit', 'Cihaz üzerinde uygulamalı anlatım', '设备现场演示', 'Демонстрация на установке'),
+      p('nexo-atelier.jpg', 'Travail à l’atelier', 'Work in the workshop', 'Atölye çalışması', '车间工作', 'Работа в мастерской'),
+      p('nexo-interieur.jpg', 'Intérieur de l’appareil', 'Inside the unit', 'Cihazın içi', '设备内部', 'Внутреннее устройство'),
+    ],
+  },
+];

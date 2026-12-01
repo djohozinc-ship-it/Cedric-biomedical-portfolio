@@ -23,6 +23,7 @@ const navItems: [Tr, string][] = [
   [{ fr: 'Expertise', en: 'Expertise', tr: 'Uzmanlık', zh: '专业能力', ru: 'Экспертиза' }, 'expertise'],
   [{ fr: 'Parcours', en: 'Background', tr: 'Özgeçmiş', zh: '履历', ru: 'Путь' }, 'history'],
   [{ fr: 'Certifications', en: 'Certifications', tr: 'Sertifikalar', zh: '证书', ru: 'Сертификаты' }, 'certifications'],
+  [{ fr: 'Événements', en: 'Events', tr: 'Etkinlikler', zh: '活动', ru: 'События' }, 'events'],
   [{ fr: 'Projets', en: 'Projects', tr: 'Projeler', zh: '项目', ru: 'Проекты' }, 'projects'],
   [{ fr: 'Galerie', en: 'Gallery', tr: 'Galeri', zh: '图库', ru: 'Галерея' }, 'gallery'],
   [{ fr: 'Contact', en: 'Contact', tr: 'İletişim', zh: '联系', ru: 'Контакты' }, 'contact'],

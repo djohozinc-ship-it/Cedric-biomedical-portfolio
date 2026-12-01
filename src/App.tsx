@@ -13,6 +13,7 @@ import './assets/styles/FichesPropres.scss';
 const Expertise = lazy(() => import('./components/Expertise'));
 const Timeline = lazy(() => import('./components/Timeline'));
 const Certifications = lazy(() => import('./components/Certifications'));
+const Events = lazy(() => import('./components/Events'));
 const Gallery = lazy(() => import('./components/Gallery'));
 const Contact = lazy(() => import('./components/Contact'));
 const ProjectDetails = lazy(() => import('./components/ProjectDetails'));
@@ -156,6 +157,7 @@ function AppContent() {
                     <DeferredSection minHeight={520}><Expertise /></DeferredSection>
                     <DeferredSection minHeight={620}><Timeline /></DeferredSection>
                     <DeferredSection minHeight={640}><Certifications /></DeferredSection>
+                    <DeferredSection minHeight={640}><Events /></DeferredSection>
                     <Project/>
                     <DeferredSection minHeight={640}><Gallery /></DeferredSection>
                     <DeferredSection minHeight={520}><Contact /></DeferredSection>
