@@ -19,13 +19,17 @@ function Events() {
             <p className="ev-text">{t(event.description)}</p>
           </header>
 
-          {event.video && (
-            <figure className="ev-video">
-              <video controls muted playsInline preload="none" poster={`${base}/videos/${event.video.poster}`} aria-label={t(event.video.caption)}>
-                <source src={`${base}/videos/${event.video.file}`} type="video/mp4" />
-              </video>
-              <figcaption>{t(event.video.caption)}</figcaption>
-            </figure>
+          {event.videos && (
+            <div className="ev-videos">
+              {event.videos.map((video) => (
+                <figure key={video.file} className="ev-video">
+                  <video controls playsInline preload="none" poster={`${base}/videos/${video.poster}`} aria-label={t(video.caption)}>
+                    <source src={`${base}/videos/${video.file}`} type="video/mp4" />
+                  </video>
+                  <figcaption>{t(video.caption)}</figcaption>
+                </figure>
+              ))}
+            </div>
           )}
 
           <ul className="ev-photos">

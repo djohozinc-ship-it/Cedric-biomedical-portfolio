@@ -18,7 +18,8 @@
 .events-container .ev-text { margin: 0 0 24px; color: var(--ev-muted); line-height: 1.65; }
 .events-container figure { margin: 0; }
 .events-container figcaption { margin-top: 8px; color: var(--ev-muted); font-size: .92rem; }
-.events-container .ev-video { max-width: 320px; margin-bottom: 24px; }
+.events-container .ev-videos { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; }
+.events-container .ev-video { width: 100%; max-width: 320px; }
 .events-container .ev-video video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 6px; background: #000; }
 .events-container .ev-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
 .events-container .ev-photos li { min-width: 0; }

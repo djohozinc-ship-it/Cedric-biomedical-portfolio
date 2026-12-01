@@ -6,7 +6,7 @@ export type PortfolioEvent = {
   title: Tr;
   date: Tr;
   description: Tr;
-  video?: { file: string; poster: string; caption: Tr };    // fichiers dans public/videos/
+  videos?: { file: string; poster: string; caption: Tr }[];  // fichiers dans public/videos/
   photos: EventPhoto[];
 };
 
@@ -43,7 +43,10 @@ export const portfolioEvents: PortfolioEvent[] = [
       zh: '由来自意大利的培训师讲授的机器学习与3D打印培训。',
       ru: 'Обучение машинному обучению и 3D-печати, проведённое преподавателями из Италии.',
     },
-    video: { file: 'formation-italienne.mp4', poster: 'formation-italienne-poster.jpg', caption: { fr: 'Images de l’événement (sans son)', en: 'Footage from the event (no sound)', tr: 'Etkinlikten görüntüler (sessiz)', zh: '活动影像（无声）', ru: 'Видео с мероприятия (без звука)' } },
+    videos: [
+      { file: 'formation-italienne.mp4', poster: 'formation-italienne-poster.jpg', caption: { fr: 'Images de l’événement', en: 'Footage from the event', tr: 'Etkinlikten görüntüler', zh: '活动影像', ru: 'Видео с мероприятия' } },
+      { file: 'piece-imprimee.mp4', poster: 'piece-imprimee-poster.jpg', caption: { fr: 'La pièce imprimée en 3D', en: 'The 3D-printed part', tr: '3B baskı parça', zh: '3D打印成品', ru: 'Деталь, напечатанная на 3D-принтере' } },
+    ],
     photos: [
       p('it-imprimante.jpg', 'Imprimante 3D utilisée', '3D printer used', 'Kullanılan 3B yazıcı', '使用的3D打印机', 'Используемый 3D-принтер'),
       p('it-plateau.jpg', 'Début d’une impression', 'Start of a print', 'Baskının başlangıcı', '打印开始', 'Начало печати'),
