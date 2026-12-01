@@ -18,7 +18,7 @@ const lastYear = Math.max(...years);
 
 const labels = {
   title: { fr: 'Certifications', en: 'Certifications', tr: 'Sertifikalar', zh: '证书', ru: 'Сертификаты' } as Tr,
-  certificates: { fr: 'Certificats', en: 'Certificates', tr: 'Sertifika', zh: '证书', ru: 'Сертификаты' } as Tr,
+  certificates: { fr: 'Documents', en: 'Documents', tr: 'Belge', zh: '文件', ru: 'Документы' } as Tr,
   categories: { fr: 'Catégories', en: 'Categories', tr: 'Kategori', zh: '类别', ru: 'Категории' } as Tr,
   period: { fr: 'Période', en: 'Period', tr: 'Dönem', zh: '时间跨度', ru: 'Период' } as Tr,
   all: { fr: 'Tous', en: 'All', tr: 'Tümü', zh: '全部', ru: 'Все' } as Tr,

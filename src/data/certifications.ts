@@ -71,6 +71,33 @@ export const certificationGroups: CertificationGroup[] = [
     ],
   },
   {
+    id: 'electronics',
+    label: { fr: 'Électronique et électrotechnique', en: 'Electronics and electrical engineering', tr: 'Elektronik ve elektroteknik', zh: '电子与电气技术', ru: 'Электроника и электротехника' },
+    items: [
+      {
+        id: 'openlearn', title: 'An introduction to electronics', issuer: 'OpenLearn (The Open University)',
+        date: { fr: '26 août 2026', en: '26 August 2026', tr: '26 Ağustos 2026', zh: '2026年8月26日', ru: '26 августа 2026' },
+        year: 2026,
+        kind: { fr: 'Attestation de participation, cours de 10 h', en: 'Statement of participation, 10-hour course', tr: 'Katılım belgesi, 10 saatlik ders', zh: '参与证明，10学时课程', ru: 'Свидетельство об участии, курс 10 часов' },
+        image: 'openlearn-electronics.jpg',
+      },
+      {
+        id: 'cefore', title: 'Formation en électronique et électrotechnique', issuer: 'CeFoRE SONON — Bohicon',
+        date: { fr: '5 – 31 juillet 2021', en: '5 – 31 July 2021', tr: '5 – 31 Temmuz 2021', zh: '2021年7月5日至31日', ru: '5 – 31 июля 2021' },
+        year: 2021,
+        kind: { fr: 'Attestation de fin de formation', en: 'Training completion certificate', tr: 'Eğitim tamamlama belgesi', zh: '培训结业证明', ru: 'Свидетельство об окончании обучения' },
+        details: {
+          fr: 'Antennes paraboliques, moteurs asynchrones triphasés, systèmes solaires photovoltaïques, vidéosurveillance.',
+          en: 'Satellite dishes, three-phase induction motors, photovoltaic solar systems, video surveillance.',
+          tr: 'Parabolik antenler, üç fazlı asenkron motorlar, fotovoltaik güneş enerjisi sistemleri, video gözetim.',
+          zh: '抛物面天线、三相异步电动机、光伏太阳能系统、视频监控。',
+          ru: 'Параболические антенны, трёхфазные асинхронные двигатели, фотоэлектрические солнечные системы, видеонаблюдение.',
+        },
+        image: 'cefore-formation-electronique.jpg',
+      },
+    ],
+  },
+  {
     id: 'ai-data',
     label: { fr: 'Intelligence artificielle et données', en: 'Artificial intelligence and data', tr: 'Yapay zekâ ve veri', zh: '人工智能与数据', ru: 'Искусственный интеллект и данные' },
     items: [
@@ -103,33 +130,6 @@ export const certificationGroups: CertificationGroup[] = [
       },
       { id: 'fluency-framework', title: 'AI Fluency: Framework & Foundations', issuer: 'Anthropic', kind: certificate, image: 'anthropic-ai-fluency-framework.jpg' },
       { id: 'fluency-students', title: 'AI Fluency for students', issuer: 'Anthropic', kind: certificate, image: 'anthropic-ai-fluency-students.jpg' },
-    ],
-  },
-  {
-    id: 'electronics',
-    label: { fr: 'Électronique et électrotechnique', en: 'Electronics and electrical engineering', tr: 'Elektronik ve elektroteknik', zh: '电子与电气技术', ru: 'Электроника и электротехника' },
-    items: [
-      {
-        id: 'openlearn', title: 'An introduction to electronics', issuer: 'OpenLearn (The Open University)',
-        date: { fr: '26 août 2026', en: '26 August 2026', tr: '26 Ağustos 2026', zh: '2026年8月26日', ru: '26 августа 2026' },
-        year: 2026,
-        kind: { fr: 'Attestation de participation, cours de 10 h', en: 'Statement of participation, 10-hour course', tr: 'Katılım belgesi, 10 saatlik ders', zh: '参与证明，10学时课程', ru: 'Свидетельство об участии, курс 10 часов' },
-        image: 'openlearn-electronics.jpg',
-      },
-      {
-        id: 'cefore', title: 'Formation en électronique et électrotechnique', issuer: 'CeFoRE SONON — Bohicon',
-        date: { fr: '5 – 31 juillet 2021', en: '5 – 31 July 2021', tr: '5 – 31 Temmuz 2021', zh: '2021年7月5日至31日', ru: '5 – 31 июля 2021' },
-        year: 2021,
-        kind: { fr: 'Attestation de fin de formation', en: 'Training completion certificate', tr: 'Eğitim tamamlama belgesi', zh: '培训结业证明', ru: 'Свидетельство об окончании обучения' },
-        details: {
-          fr: 'Antennes paraboliques, moteurs asynchrones triphasés, systèmes solaires photovoltaïques, vidéosurveillance.',
-          en: 'Satellite dishes, three-phase induction motors, photovoltaic solar systems, video surveillance.',
-          tr: 'Parabolik antenler, üç fazlı asenkron motorlar, fotovoltaik güneş enerjisi sistemleri, video gözetim.',
-          zh: '抛物面天线、三相异步电动机、光伏太阳能系统、视频监控。',
-          ru: 'Параболические антенны, трёхфазные асинхронные двигатели, фотоэлектрические солнечные системы, видеонаблюдение.',
-        },
-        image: 'cefore-formation-electronique.jpg',
-      },
     ],
   },
 ];

@@ -87,7 +87,7 @@ function Timeline() {
             icon={<FontAwesomeIcon icon={faBriefcase} />}
           >
             <h3 className="vertical-timeline-element-title">{t({ fr: `Stagiaire — Hôpital de Zone de Covè`, en: `Intern — Covè Zone Hospital`, tr: `Stajyer — Covè Bölge Hastanesi`, zh: `实习生 — 科韦区域医院（Covè）`, ru: `Стажёр — Зональная больница Ковэ` })}</h3>
-            <h4 className="vertical-timeline-element-subtitle">{t({ fr: `Service Biomédical`, en: `Biomedical Department`, tr: `Biyomedikal Birimi`, zh: `生物医学部门`, ru: `Биомедицинская служба` })}</h4>
+            <h4 className="vertical-timeline-element-subtitle">{t({ fr: `Service de la Maintenance des équipements`, en: `Equipment Maintenance Department`, tr: `Ekipman Bakım Birimi`, zh: `设备维护部门`, ru: `Служба технического обслуживания оборудования` })}</h4>
             <p>
               {t({
                 fr: `Participation aux activités de maintenance préventive et corrective et à l’installation de dispositifs médicaux.`,
@@ -178,7 +178,7 @@ function Timeline() {
             icon={<FontAwesomeIcon icon={faGraduationCap} />}
           >
             <h3 className="vertical-timeline-element-title">{t({ fr: `Formation en Électronique et Électrotechnique`, en: `Training in Electronics and Electrical Engineering`, tr: `Elektronik ve Elektroteknik Eğitimi`, zh: `电子与电气技术培训`, ru: `Обучение электронике и электротехнике` })}</h3>
-            <h4 className="vertical-timeline-element-subtitle">CFREE — Bohicon</h4>
+            <h4 className="vertical-timeline-element-subtitle">CeFoRE — Bohicon</h4>
             <p>
               {t({
                 fr: `Câblage et maintenance électriques, moteurs triphasés, systèmes photovoltaïques et antennes paraboliques.`,
