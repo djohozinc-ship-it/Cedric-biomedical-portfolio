@@ -45,7 +45,7 @@ export const portfolioEvents: PortfolioEvent[] = [
       ru: 'Обучение машинному обучению и 3D-печати, проведённое преподавателями из Италии.',
     },
     videos: [
-      { file: 'formation-italienne-son.mp4', poster: 'formation-italienne-poster.jpg', caption: { fr: 'Images de l’événement', en: 'Footage from the event', tr: 'Etkinlikten görüntüler', zh: '活动影像', ru: 'Видео с мероприятия' } },
+      { file: 'formation-italienne-son.mp4', poster: 'formation-italienne-poster.jpg', caption: { fr: 'Sortie de découverte avec les formateurs', en: 'Educational field trip with instructors', tr: 'Eğitmenlerle eğitim gezisi', zh: '与导师一起进行的学习参观', ru: 'Учебная экскурсия с преподавателями' } },
       { file: 'piece-imprimee.mp4', poster: 'piece-imprimee-poster.jpg', caption: { fr: 'La pièce imprimée en 3D', en: 'The 3D-printed part', tr: '3B baskı parça', zh: '3D打印成品', ru: 'Деталь, напечатанная на 3D-принтере' } },
     ],
     photos: [
