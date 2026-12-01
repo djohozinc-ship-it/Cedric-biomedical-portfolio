@@ -20,9 +20,9 @@ export type GalleryItem = {
 };
 
 export const galleryItems: GalleryItem[] = [
-    { file: 'maintenance-appareil-ophtalmique.jpg', title: 'Appareil ophtalmique ouvert, lampe allumée', category: 'Maintenance biomédicale', width: 1200, height: 1600 },
-    { file: 'maintenance-carte-electronique.jpg', title: 'Carte électronique d’un appareil ouvert', category: 'Maintenance biomédicale', width: 1200, height: 1600 },
-    { file: 'arduino-capteur.jpg', title: 'Capteur relié à une carte Arduino', category: 'Électronique', width: 809, height: 1080 },
+    { file: 'maintenance-appareil-ophtalmique.jpg', title: 'Intervention sur une lampe à fente', category: 'Maintenance biomédicale', width: 1200, height: 1600 },
+    { file: 'maintenance-carte-electronique.jpg', title: 'Intervention sur une centrifugeuse à hématocrite', category: 'Maintenance biomédicale', width: 1200, height: 1600 },
+    { file: 'arduino-capteur.jpg', title: 'Collecte de données physiologique avec le MAX30100', category: 'Électronique', width: 809, height: 1080 },
     { file: 'arduino-travaux-labo.jpg', title: 'Travaux sur Arduino au laboratoire', category: 'Électronique', width: 1600, height: 1200 },
     { file: 'osmoseur-chd-zou.jpg', title: 'Unité de traitement d’eau du CHD-Zou', category: 'Terrain', alt: 'Osmoseur et cuves de traitement d’eau de l’unité de dialyse du CHD-Zou', width: 1600, height: 1200 },
     { file: 'mesure-tds.jpg', title: 'Mesure du TDS de l’eau', category: 'Terrain', alt: 'Mesure de la conductivité de l’eau avec un testeur TDS', width: 1200, height: 1600 },
