@@ -15,7 +15,7 @@
 .events-container .ev-item + .ev-item { margin-top: 56px; }
 .events-container .ev-date { margin: 0 0 8px; color: var(--ev-accent); font-weight: 700; }
 .events-container h3 { margin: 0 0 12px; color: var(--ev-fg); font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.25; }
-.events-container .ev-text { max-width: 75ch; margin: 0 0 24px; color: var(--ev-muted); line-height: 1.65; }
+.events-container .ev-text { margin: 0 0 24px; color: var(--ev-muted); line-height: 1.65; }
 .events-container figure { margin: 0; }
 .events-container figcaption { margin-top: 8px; color: var(--ev-muted); font-size: .92rem; }
 .events-container .ev-video { max-width: 320px; margin-bottom: 24px; }

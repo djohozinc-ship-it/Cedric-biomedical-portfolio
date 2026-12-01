@@ -4,6 +4,10 @@ type Titles = Partial<Record<Exclude<Lang, 'fr'>, string>>;
 
 // Légendes de la galerie, par nom de fichier. Le français reste dans src/data/gallery.ts (valeur de repli).
 export const galleryTitles: Record<string, Titles> = {
+    'maintenance-appareil-ophtalmique.jpg': { en: 'Opened ophthalmic device with its lamp lit', tr: 'Lambası yanan açık göz muayene cihazı', zh: '打开的眼科设备，灯泡点亮', ru: 'Открытый офтальмологический прибор с включённой лампой' },
+    'maintenance-carte-electronique.jpg': { en: 'Circuit board in an opened device', tr: 'Açık bir cihazın elektronik kartı', zh: '打开设备中的电路板', ru: 'Электронная плата открытого прибора' },
+    'arduino-capteur.jpg': { en: 'Sensor wired to an Arduino board', tr: 'Arduino kartına bağlı sensör', zh: '连接到Arduino板的传感器', ru: 'Датчик, подключённый к плате Arduino' },
+    'arduino-travaux-labo.jpg': { en: 'Arduino work in the lab', tr: 'Laboratuvarda Arduino çalışması', zh: '实验室中的Arduino实践', ru: 'Работа с Arduino в лаборатории' },
     'osmoseur-chd-zou.jpg': { en: 'Water treatment unit at CHD-Zou', tr: 'CHD-Zou su arıtma ünitesi', zh: 'CHD-Zou 水处理装置', ru: 'Установка водоподготовки в CHD-Zou' },
     'mesure-tds.jpg': { en: 'Measuring the TDS of water', tr: 'Suyun TDS değerinin ölçümü', zh: '水的TDS值测量', ru: 'Измерение TDS воды' },
     'prototype-electronique.jpg': { en: 'Electronic prototype on a breadboard', tr: 'Deney tahtası üzerinde elektronik prototip', zh: '面包板上的电子原型', ru: 'Электронный прототип на макетной плате' },
@@ -43,6 +47,7 @@ export const galleryTitles: Record<string, Titles> = {
 };
 
 export const galleryCategories: Record<string, Tr> = {
+    'Maintenance biomédicale': { fr: 'Maintenance biomédicale', en: 'Biomedical maintenance', tr: 'Biyomedikal bakım', zh: '生物医学设备维护', ru: 'Биомедицинское обслуживание' },
     'Terrain': { fr: 'Terrain', en: 'Field work', tr: 'Saha', zh: '现场', ru: 'Работа на объекте' },
     'Électronique': { fr: 'Électronique', en: 'Electronics', tr: 'Elektronik', zh: '电子', ru: 'Электроника' },
     'Logiciel': { fr: 'Logiciel', en: 'Software', tr: 'Yazılım', zh: '软件', ru: 'Программы' },
