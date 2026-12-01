@@ -25,6 +25,7 @@ export const portfolioEvents: PortfolioEvent[] = [
       ru: 'Добровольное участие в течение двух недель в научной работе с University of Shanghai for Science and Technology (USST) совместно с кафедрой биомедицинской инженерии Политехнической школы Абомей-Калави (EPAC). Обучение работе с биомедицинским прототипом, сбор физиологических данных (сигнал ФПГ, рост, вес и артериальное давление) и передача данных для обработки и доработки прототипа.',
     },
     photos: [
+      p('usst-mesure.jpg', 'Prototype en test au poignet (mesures non validées)', 'Wrist prototype under test (unvalidated readings)', 'Bilekte test edilen prototip (doğrulanmamış ölçümler)', '腕部样机测试中（读数未经验证）', 'Тестирование прототипа на запястье (показания не проверены)'),
       p('usst-prototype.jpg', 'Prototype ouvert', 'Opened prototype', 'Açık prototip', '打开的样机', 'Прототип в открытом корпусе'),
       p('usst-carte.jpg', 'Carte électronique du prototype', 'Prototype circuit board', 'Prototipin elektronik kartı', '样机电路板', 'Плата прототипа'),
       p('usst-boitier.jpg', 'Électronique dans son boîtier', 'Electronics in the enclosure', 'Muhafaza içindeki elektronik', '外壳内的电子元件', 'Электроника в корпусе'),
