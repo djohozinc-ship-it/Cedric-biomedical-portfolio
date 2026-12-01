@@ -41,6 +41,8 @@ function Main() {
             })}
           </p>
 
+          <h1>Biomedical Engineering: The Best Way to Use Technology</h1>
+
           <div className="mobile_social_icons">
             <a href="https://github.com/djohozinc-ship-it" target="_blank" rel="noreferrer" aria-label="GitHub">
               <GitHubIcon />
