@@ -34,6 +34,23 @@ export const portfolioEvents: PortfolioEvent[] = [
     ],
   },
   {
+    id: 'nexo',
+    title: { fr: 'Système de traitement d’eau potable NEXO', en: 'NEXO drinking water treatment system', tr: 'NEXO içme suyu arıtma sistemi', zh: 'NEXO饮用水处理系统', ru: 'Система очистки питьевой воды NEXO' },
+    date: { fr: 'Avril 2026', en: 'April 2026', tr: 'Nisan 2026', zh: '2026年4月', ru: 'Апрель 2026' },
+    description: {
+      fr: 'Formation sur le système de traitement d’eau potable NEXO et aide à son installation.',
+      en: 'Training on the NEXO drinking water treatment system and assistance with its installation.',
+      tr: 'NEXO içme suyu arıtma sistemi eğitimi ve kurulumuna yardım.',
+      zh: '接受NEXO饮用水处理系统培训并协助安装。',
+      ru: 'Обучение работе с системой очистки питьевой воды NEXO и помощь в её установке.',
+    },
+    photos: [
+      p('nexo-installation.jpg', 'Démonstration sur l’appareil', 'Demonstration on the unit', 'Cihaz üzerinde uygulamalı anlatım', '设备现场演示', 'Демонстрация на установке'),
+      p('nexo-atelier.jpg', 'Travail à l’atelier', 'Work in the workshop', 'Atölye çalışması', '车间工作', 'Работа в мастерской'),
+      p('nexo-interieur.jpg', 'Intérieur de l’appareil', 'Inside the unit', 'Cihazın içi', '设备内部', 'Внутреннее устройство'),
+    ],
+  },
+  {
     id: 'italian-training',
     title: { fr: 'Formation en machine learning et impression 3D', en: 'Machine learning and 3D printing training', tr: 'Makine öğrenmesi ve 3B baskı eğitimi', zh: '机器学习与3D打印培训', ru: 'Обучение машинному обучению и 3D-печати' },
     date: { fr: 'Novembre 2025', en: 'November 2025', tr: 'Kasım 2025', zh: '2025年11月', ru: 'Ноябрь 2025' },
@@ -53,23 +70,6 @@ export const portfolioEvents: PortfolioEvent[] = [
       p('it-plateau.jpg', 'Début d’une impression', 'Start of a print', 'Baskının başlangıcı', '打印开始', 'Начало печати'),
       p('it-impression.jpg', 'Impression en cours', 'Print in progress', 'Devam eden baskı', '打印进行中', 'Идёт печать'),
       p('it-piece.jpg', 'Pièce imprimée', 'Printed part', 'Basılan parça', '打印成品', 'Напечатанная деталь'),
-    ],
-  },
-  {
-    id: 'nexo',
-    title: { fr: 'Système de traitement d’eau potable NEXO', en: 'NEXO drinking water treatment system', tr: 'NEXO içme suyu arıtma sistemi', zh: 'NEXO饮用水处理系统', ru: 'Система очистки питьевой воды NEXO' },
-    date: { fr: '2026', en: '2026', tr: '2026', zh: '2026年', ru: '2026' },
-    description: {
-      fr: 'Formation sur le système de traitement d’eau potable NEXO et aide à son installation.',
-      en: 'Training on the NEXO drinking water treatment system and assistance with its installation.',
-      tr: 'NEXO içme suyu arıtma sistemi eğitimi ve kurulumuna yardım.',
-      zh: '接受NEXO饮用水处理系统培训并协助安装。',
-      ru: 'Обучение работе с системой очистки питьевой воды NEXO и помощь в её установке.',
-    },
-    photos: [
-      p('nexo-installation.jpg', 'Démonstration sur l’appareil', 'Demonstration on the unit', 'Cihaz üzerinde uygulamalı anlatım', '设备现场演示', 'Демонстрация на установке'),
-      p('nexo-atelier.jpg', 'Travail à l’atelier', 'Work in the workshop', 'Atölye çalışması', '车间工作', 'Работа в мастерской'),
-      p('nexo-interieur.jpg', 'Intérieur de l’appareil', 'Inside the unit', 'Cihazın içi', '设备内部', 'Внутреннее устройство'),
     ],
   },
 ];
