@@ -74,7 +74,7 @@ const PROJECT_TITLES: Record<string, Tr> = {
         zh: '通用生物医学数据卡',
         ru: 'Универсальная карта биомедицинских данных'
     },
-    'moyes-pro': { fr: 'Moyes Pro' },
+    'moyes-pro': { fr: 'MorEyes Pro' },
     'gmao-hospitaliere': {
         fr: 'GMAO hospitalière open source',
         en: 'Open-source hospital CMMS',
