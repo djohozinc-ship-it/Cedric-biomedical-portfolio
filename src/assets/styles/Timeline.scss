@@ -48,3 +48,20 @@
         color: rgb(39, 40, 34);
     }
 }
+
+/* Stages et bénévolat en évidence ; les études passent au second plan. */
+.vertical-timeline-element--work .vertical-timeline-element-content {
+    border-top: 4px solid #5000ca;
+}
+
+.vertical-timeline-element--work .vertical-timeline-element-title {
+    font-size: 1.25rem;
+}
+
+.vertical-timeline-element--education .vertical-timeline-element-content {
+    border-top: 4px solid rgba(80, 0, 202, .3);
+}
+
+.vertical-timeline-element--education .vertical-timeline-element-title {
+    font-size: 1.1rem;
+}

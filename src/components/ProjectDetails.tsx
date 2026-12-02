@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Chip from '@mui/material/Chip';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
-import { faArrowLeft, faCodeBranch, faImages, faMicrochip, faLaptopCode, faLightbulb, faBullseye, faCogs, faChartLine, faPlay } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCodeBranch, faImages, faMicrochip, faLaptopCode, faLightbulb, faBullseye, faChartLine, faPlay } from '@fortawesome/free-solid-svg-icons';
 import PremiumMediaGallery from './PremiumMediaGallery';
 import '../assets/styles/ProjectDetails.scss';
 import { Tr, useLanguage } from '../i18n/LanguageContext';
@@ -41,6 +41,14 @@ const L: Record<string, Tr> = {
     demoPrefix: { fr: 'Démonstration vidéo', en: 'Video demonstration', tr: 'Video gösterimi', zh: '视频演示', ru: 'Видеодемонстрация' },
     videosKicker: { fr: 'Vidéos', en: 'Videos', tr: 'Videolar', zh: '视频', ru: 'Видео' },
     videosTitle: { fr: 'Présentation et démonstration', en: 'Presentation and demonstration', tr: 'Sunum ve gösterim', zh: '介绍与演示', ru: 'Презентация и демонстрация' },
+};
+
+// Nature de chaque projet, d'après ce que dit sa propre fiche (équipe, travail de groupe, projet personnel…).
+const NATURE: Record<string, Tr> = {
+    'mor-eyes': { fr: 'Projet d’équipe', en: 'Team project', tr: 'Ekip projesi', zh: '团队项目', ru: 'Командный проект' },
+    'medura': { fr: 'Projet personnel', en: 'Personal project', tr: 'Kişisel proje', zh: '个人项目', ru: 'Личный проект' },
+    'dicom-anonymizer': { fr: 'Projet d’apprentissage', en: 'Learning project', tr: 'Öğrenme projesi', zh: '学习项目', ru: 'Учебный проект' },
+    'emg-neuropathie-matlab': { fr: 'Travail de groupe · EPAC (UAC)', en: 'Group work · EPAC (UAC)', tr: 'Grup çalışması · EPAC (UAC)', zh: '小组作业 · EPAC (UAC)', ru: 'Групповая работа · EPAC (UAC)' },
 };
 
 type ProjectData = {
@@ -205,7 +213,7 @@ function ProjectDetails() {
         <main className="project-details-page">
             <button className="project-back" onClick={() => { window.location.hash = '#projects'; }}><FontAwesomeIcon icon={faArrowLeft} /> {t(L.back)}</button>
             <section className="project-hero-premium">
-                <div className="project-hero-copy"><span className="project-category">{project.category}</span><h1 className={project.title.length > 22 ? 'is-long-title' : undefined}>{project.title}</h1><p>{project.summary}</p><div className="project-hero-meta"><span><FontAwesomeIcon icon={faBullseye} /> {t(L.personal)}</span><span><FontAwesomeIcon icon={faCogs} /> {t(L.design)}</span>{project.links?.map((link) => <a key={link.url} className="project-hero-link" href={link.url} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faGithub} /> {link.label}</a>)}</div></div>
+                <div className="project-hero-copy"><span className="project-category">{project.category}</span><h1 className={project.title.length > 22 ? 'is-long-title' : undefined}>{project.title}</h1><p>{project.summary}</p><div className="project-hero-meta"><span><FontAwesomeIcon icon={faBullseye} /> {t(NATURE[project.slug] ?? L.personal)}</span>{project.links?.map((link) => <a key={link.url} className="project-hero-link" href={link.url} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faGithub} /> {link.label}</a>)}</div></div>
                 <div className="project-hero-visual">{project.media?.find((media) => media.type === 'image') ? <img className="project-hero-image" src={project.media.find((media) => media.type === 'image')!.src} alt={project.media.find((media) => media.type === 'image')!.alt} /> : <><div className="hero-grid" /><div className="hero-orb"><FontAwesomeIcon icon={faMicrochip} /></div><span>PROJECT<br />CASE STUDY</span></>}</div>
             </section>
 
