@@ -106,16 +106,14 @@ export const en: ProjectTranslations = {
     'emg-neuropathie-matlab': {
         title: `EMG analysis of peripheral neuropathy`,
         category: `Signal processing · Biosignals · MATLAB`,
-        summary: `Case study in biomedical signal acquisition and processing: filtering and spectral analysis in MATLAB of two needle electromyograms, one normal and one neuropathic.`,
-        description: `The data are two two-column text files (time, amplitude), recorded with a concentric needle electrode in the tibialis anterior muscle, one for a healthy subject and the other for a patient with neuropathy. In MATLAB, a Fourier transform (fft) of the raw signal shows where the energy lies: below 20 Hz, movement artifacts and drift; beyond 400 to 450 Hz, mostly noise. A 4th-order Butterworth band-pass filter (20 to 450 Hz, 4 kHz sampling frequency) is then applied with filter. The spectrum of the filtered signal is recomputed to verify that the useful band is preserved. The two traces, processed in the same way, are finally compared in the time domain and in the frequency domain.`,
+        summary: `Case study in biomedical signal acquisition and processing: filtering and spectral analysis in MATLAB of two real electromyograms downloaded from PhysioNet, one normal and one neuropathic.`,
+        description: `The data are two two-column text files (time, amplitude), downloaded from PhysioNet (a public database of real signals): the group did not perform any acquisition itself. One comes from a healthy subject, the other from a patient with neuropathy. In MATLAB, a Fourier transform (fft) of the raw signal shows where the energy lies: below 20 Hz, movement artifacts and drift; beyond 400 to 450 Hz, mostly noise. A 4th-order Butterworth band-pass filter (20 to 450 Hz, 4 kHz sampling frequency) is then applied with filter. The spectrum of the filtered signal is recomputed to verify that the useful band is preserved. The two traces, processed in the same way, are finally compared in the time domain and in the frequency domain.`,
         context: `Peripheral neuropathies affect the nerves located outside the brain and spinal cord. Electromyography records the electrical activity of muscle and helps distinguish them from muscle disease. This group work was carried out in the 3rd year of biomedical engineering (EPAC, UAC), in the course on biomedical signal acquisition and processing, under the supervision of Dr TOGNISSE Ida.`,
         problem: `How can rigorous signal processing help distinguish a normal EMG trace from a pathological one?`,
         solution: `Spectral analysis to choose the useful band, 20 to 450 Hz band-pass filtering in MATLAB, verification with a second spectrum, then comparison of the two signals.`,
         architecture: `EMG file (.txt) → MATLAB loading → FFT of the raw signal → band selection → band-pass filter → spectral verification → normal / pathological comparison`,
         hardware: [
-            `Concentric needle electrode (25 mm)`,
-            `Shielded cable and differential preamplifier (chain described in the study)`,
-            `Medelec Synergy N2 EMG system (source of the data)`,
+            `No acquisition hardware: real signals downloaded from PhysioNet`,
         ],
         software: [`MATLAB R2022b`, `fft, butter and filter`, `Butterworth band-pass filter`],
         results: [

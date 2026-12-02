@@ -106,16 +106,14 @@ export const tr: ProjectTranslations = {
     'emg-neuropathie-matlab': {
         title: `Periferik nöropatinin EMG analizi`,
         category: `Sinyal işleme · Biyosinyaller · MATLAB`,
-        summary: `Biyomedikal sinyallerin elde edilmesi ve işlenmesi üzerine vaka çalışması: biri normal, biri nöropatik iki iğne elektromiyogramının MATLAB ile filtrelenmesi ve spektral analizi.`,
-        description: `Veriler, iki sütunlu (zaman, genlik) iki metin dosyasıdır; tibialis anterior kasında konsantrik iğne elektrotla kaydedilmiştir: biri sağlıklı bir denekten, diğeri nöropatisi olan bir hastadan. MATLAB’da, ham sinyalin Fourier dönüşümü (fft) enerjinin nerede toplandığını gösterir: 20 Hz’in altında hareket artefaktları ve kayma; 400–450 Hz’in ötesinde ise çoğunlukla gürültü. Ardından filter ile 4. dereceden bir Butterworth bant geçiren filtre (20–450 Hz, 4 kHz örnekleme frekansı) uygulanır. Yararlı bandın korunduğunu doğrulamak için filtrelenmiş sinyalin spektrumu yeniden hesaplanır. Aynı şekilde işlenen iki kayıt, son olarak zaman ve frekans alanlarında karşılaştırılır.`,
+        summary: `Biyomedikal sinyallerin elde edilmesi ve işlenmesi üzerine vaka çalışması: PhysioNet’ten indirilen, biri normal biri nöropatik iki gerçek elektromiyogramın MATLAB ile filtrelenmesi ve spektral analizi.`,
+        description: `Veriler, iki sütunlu (zaman, genlik) iki metin dosyasıdır; PhysioNet’ten (gerçek sinyallerden oluşan herkese açık bir veri tabanı) indirilmiştir: grup kendisi hiçbir kayıt yapmamıştır. Biri sağlıklı bir denekten, diğeri nöropatisi olan bir hastadan alınmıştır. MATLAB’da, ham sinyalin Fourier dönüşümü (fft) enerjinin nerede toplandığını gösterir: 20 Hz’in altında hareket artefaktları ve kayma; 400–450 Hz’in ötesinde ise çoğunlukla gürültü. Ardından filter ile 4. dereceden bir Butterworth bant geçiren filtre (20–450 Hz, 4 kHz örnekleme frekansı) uygulanır. Yararlı bandın korunduğunu doğrulamak için filtrelenmiş sinyalin spektrumu yeniden hesaplanır. Aynı şekilde işlenen iki kayıt, son olarak zaman ve frekans alanlarında karşılaştırılır.`,
         context: `Periferik nöropatiler, beyin ve omurilik dışında yer alan sinirleri etkiler. Elektromiyografi kasın elektriksel aktivitesini kaydeder ve bunları bir kas hastalığından ayırt etmeye yardımcı olur. Bu grup çalışması, biyomedikal mühendisliği 3. sınıfta (EPAC, UAC), biyomedikal sinyallerin elde edilmesi ve işlenmesi dersinde, Dr TOGNISSE Ida’nın gözetiminde gerçekleştirildi.`,
         problem: `Titiz bir sinyal işleme, normal bir EMG kaydını patolojik bir kayıttan nasıl ayırt etmeyi sağlar?`,
         solution: `Yararlı bandı seçmek için spektral analiz, MATLAB ile 20–450 Hz bant geçiren filtreleme, ikinci bir spektrumla doğrulama ve ardından iki sinyalin karşılaştırılması.`,
         architecture: `EMG dosyası (.txt) → MATLAB’a yükleme → ham sinyalin FFT’si → bandın seçimi → bant geçiren filtre → spektral doğrulama → normal / patolojik karşılaştırma`,
         hardware: [
-            `Konsantrik iğne elektrot (25 mm)`,
-            `Blendajlı kablo ve diferansiyel ön yükselteç (çalışmada tanımlanan zincir)`,
-            `Medelec Synergy N2 EMG sistemi (verilerin kaynağı)`,
+            `Kayıt donanımı yok: PhysioNet’ten indirilen gerçek sinyaller`,
         ],
         software: [`MATLAB R2022b`, `fft, butter ve filter`, `Butterworth bant geçiren filtre`],
         results: [
