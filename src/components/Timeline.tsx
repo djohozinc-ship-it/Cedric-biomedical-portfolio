@@ -127,15 +127,6 @@ function Timeline() {
             <h3 className="vertical-timeline-element-title">{t({ fr: `Licence professionnelle en Maintenance Biomédicale et Hospitalière`, en: `Professional Bachelor’s Degree in Biomedical and Hospital Maintenance`, tr: `Biyomedikal ve Hastane Bakımı Mesleki Lisans Derecesi`, zh: `生物医学与医院设备维护专业学士学位`, ru: `Профессиональный бакалавриат по биомедицинскому и больничному обслуживанию` })}</h3>
             <h4 className="vertical-timeline-element-subtitle">{t({ fr: `École Polytechnique d’Abomey-Calavi (EPAC)`, en: `Polytechnic School of Abomey-Calavi (EPAC)`, tr: `Abomey-Calavi Politeknik Okulu (EPAC)`, zh: `阿波美卡拉维理工学院（EPAC）`, ru: `Политехническая школа Абомей-Калави (EPAC)` })}</h4>
             <h5 className="vertical-timeline-element-subtitle">{veryGood}</h5>
-            <p>
-              {t({
-                fr: `Formation en maintenance biomédicale et hospitalière, dispositifs médicaux, diagnostic, installation et suivi des équipements de santé.`,
-                en: `Training in biomedical and hospital maintenance, medical devices, diagnostics, and the installation and follow-up of healthcare equipment.`,
-                tr: `Biyomedikal ve hastane bakımı, tıbbi cihazlar, arıza teşhisi, sağlık ekipmanlarının kurulumu ve takibi eğitimi.`,
-                zh: `涵盖生物医学与医院设备维护、医疗器械、故障诊断、医疗设备安装与跟踪的专业培训。`,
-                ru: `Обучение биомедицинскому и больничному обслуживанию, медицинским изделиям, диагностике, монтажу и сопровождению медицинского оборудования.`
-              })}
-            </p>
           </VerticalTimelineElement>
 
           <VerticalTimelineElement
