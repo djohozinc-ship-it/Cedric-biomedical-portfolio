@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './VisitCounter.scss';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const VISITOR_API = 'https://visitor.6developer.com/visit';
 const FALLBACK_COUNTER_API =
@@ -7,6 +8,7 @@ const FALLBACK_COUNTER_API =
 const PORTFOLIO_DOMAIN = window.location.hostname;
 
 function VisitCounter() {
+  const { t, locale } = useLanguage();
   const [visitors, setVisitors] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -71,15 +73,15 @@ function VisitCounter() {
     };
   }, []);
 
-  const formattedVisitors = visitors?.toLocaleString('fr-FR') ?? '—';
+  const formattedVisitors = visitors?.toLocaleString(locale) ?? '—';
 
   return (
     <section
       className="visit-counter"
       aria-label={
         visitors === null
-          ? 'Compteur de visiteurs du portfolio'
-          : `${formattedVisitors} visiteurs du portfolio`
+          ? t({ fr: 'Compteur de visiteurs du portfolio', en: 'Portfolio visitor counter', tr: 'Portfolyo ziyaretçi sayacı', zh: '作品集访客计数', ru: 'Счётчик посетителей портфолио' })
+          : `${formattedVisitors} ${t({ fr: 'visiteurs du portfolio', en: 'portfolio visitors', tr: 'portfolyo ziyaretçisi', zh: '位作品集访客', ru: 'посетителей портфолио' })}`
       }
     >
       <div className="visit-counter-icon" aria-hidden="true">
@@ -89,12 +91,12 @@ function VisitCounter() {
       </div>
 
       <div className="visit-counter-copy">
-        <span className="visit-counter-label">VISITEURS DU PORTFOLIO</span>
+        <span className="visit-counter-label">{t({ fr: 'VISITEURS DU PORTFOLIO', en: 'PORTFOLIO VISITORS', tr: 'PORTFOLYO ZİYARETÇİLERİ', zh: '作品集访客', ru: 'ПОСЕТИТЕЛИ ПОРТФОЛИО' })}</span>
 
         <strong aria-live="polite">{loading ? '…' : formattedVisitors}</strong>
 
         <span className="visit-counter-description">
-          visiteurs enregistrés depuis toutes les plateformes
+          {t({ fr: 'visiteurs enregistrés depuis toutes les plateformes', en: 'visitors recorded from all platforms', tr: 'tüm platformlardan kaydedilen ziyaretçiler', zh: '来自所有平台的已记录访客', ru: 'посетителей, зарегистрированных на всех платформах' })}
         </span>
       </div>
 

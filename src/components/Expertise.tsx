@@ -12,10 +12,10 @@ const biomedicalSkills: Tr[] = [
     { fr: "Installation de dispositifs médicaux", en: "Installation of medical devices", tr: "Tıbbi cihaz kurulumu", zh: "医疗设备安装", ru: "Монтаж медицинских изделий" },
     { fr: "Mise en service", en: "Commissioning", tr: "Devreye alma", zh: "设备调试与投入使用", ru: "Ввод в эксплуатацию" },
     { fr: "Suivi des équipements hospitaliers", en: "Hospital equipment tracking", tr: "Hastane ekipmanlarının takibi", zh: "医院设备跟踪管理", ru: "Контроль больничного оборудования" },
-    { fr: "Formation Utilisateur", en: "User training", tr: "Kullanıcı eğitimi", zh: "用户培训", ru: "Обучение пользователей" },
-    { fr: "Maitrise des outils GMAO", en: "CMMS tools proficiency", tr: "Bakım yönetim yazılımı (CMMS) kullanımı", zh: "熟练使用CMMS（设备维护管理）工具", ru: "Владение системами CMMS (ТОиР)" },
+    { fr: "Formation des utilisateurs", en: "User training", tr: "Kullanıcı eğitimi", zh: "用户培训", ru: "Обучение пользователей" },
+    { fr: "Maîtrise des outils GMAO", en: "CMMS tools proficiency", tr: "Bakım yönetim yazılımı (CMMS) kullanımı", zh: "熟练使用CMMS（设备维护管理）工具", ru: "Владение системами CMMS (ТОиР)" },
     {
-        fr: "Inventaire et réalisation de l'audit d'un service de maintenance",
+        fr: "Inventaire et audit d’un service de maintenance",
         en: "Inventory and audit of a maintenance department",
         tr: "Bir bakım biriminin envanteri ve denetimi",
         zh: "维护部门的盘点与审计",

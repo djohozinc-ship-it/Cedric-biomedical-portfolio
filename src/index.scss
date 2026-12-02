@@ -262,3 +262,11 @@ h1, h2, h3, h4, h5, p {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Titres de sections : même taille et même interligne partout (Projets, Galerie, Certifications et Événements ont déjà la même règle). */
+.skills-container > h1,
+#history .items-container > h1,
+#contact .contact_wrapper > h1 {
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  line-height: 1;
+}

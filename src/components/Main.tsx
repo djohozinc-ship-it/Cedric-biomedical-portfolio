@@ -41,7 +41,15 @@ function Main() {
             })}
           </p>
 
-          <h2>Biomedical Engineering : The Best Way to Use Technology</h2>
+          <h2>
+            {t({
+              fr: 'Génie biomédical : la meilleure façon d’utiliser la technologie',
+              en: 'Biomedical Engineering: The Best Way to Use Technology',
+              tr: 'Biyomedikal mühendislik: teknolojiyi kullanmanın en iyi yolu',
+              zh: '生物医学工程：运用技术的最佳方式',
+              ru: 'Биомедицинская инженерия: лучший способ применять технологии',
+            })}
+          </h2>
 
           <div className="mobile_social_icons">
             <a href="https://github.com/djohozinc-ship-it" target="_blank" rel="noreferrer" aria-label="GitHub">
