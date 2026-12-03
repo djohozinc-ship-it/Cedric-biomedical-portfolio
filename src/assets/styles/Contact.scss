@@ -127,3 +127,12 @@ form {
 .contact-form .MuiInputLabel-root.Mui-focused {
   color: #5000ca !important;
 }
+
+/* Cases plus grandes : nom et e-mail se partagent toute la ligne. */
+.contact-form .form-flex { gap: 24px; padding-bottom: 24px; }
+.contact-form .form-flex .contact-field { flex: 1 1 0; min-width: 0; }
+.contact-form .body-form { margin-bottom: 24px !important; }
+
+@media (max-width: 640px) {
+  .contact-form .form-flex { flex-direction: column; gap: 18px; padding-bottom: 18px; }
+}

@@ -17,15 +17,15 @@ const fieldStyle: React.CSSProperties = {
   opacity: 1,
   border: '1px solid #777',
   borderRadius: '4px',
-  padding: '16.5px 14px',
+  padding: '22px 18px',
   fontFamily: 'var(--font-body)',
-  fontSize: '1rem',
+  fontSize: '1.15rem',
   outline: 'none',
 };
 
 const messageStyle: React.CSSProperties = {
   ...fieldStyle,
-  minHeight: '250px',
+  minHeight: '280px',
   resize: 'vertical',
   lineHeight: 1.5,
 };
