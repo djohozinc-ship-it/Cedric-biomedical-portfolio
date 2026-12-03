@@ -6,7 +6,7 @@ export type PortfolioEvent = {
   title: Tr;
   date: Tr;
   description: Tr;
-  videos?: { file: string; poster: string; caption: Tr }[];  // fichiers dans public/videos/
+  videos?: { file: string; poster: string; ratio: number; caption: Tr }[];  // fichiers dans public/videos/
   photos: EventPhoto[];
 };
 
@@ -62,9 +62,9 @@ export const portfolioEvents: PortfolioEvent[] = [
       ru: 'Обучение машинному обучению и 3D-печати, проведённое преподавателями из Италии.',
     },
     videos: [
-      { file: 'formation-italienne-salle.mp4', poster: 'formation-italienne-salle-poster.jpg', caption: { fr: 'Séance de formation à l’EPAC', en: 'Training session at EPAC', tr: 'EPAC’ta eğitim oturumu', zh: 'EPAC培训现场', ru: 'Занятие в EPAC' } },
-      { file: 'formation-italienne-son.mp4', poster: 'formation-italienne-poster.jpg', caption: { fr: 'Sortie de découverte avec les formateurs', en: 'Educational field trip with instructors', tr: 'Eğitmenlerle eğitim gezisi', zh: '与导师一起进行的学习参观', ru: 'Учебная экскурсия с преподавателями' } },
-      { file: 'piece-imprimee.mp4', poster: 'piece-imprimee-poster.jpg', caption: { fr: 'La pièce imprimée en 3D', en: 'The 3D-printed part', tr: '3B baskı parça', zh: '3D打印成品', ru: 'Деталь, напечатанная на 3D-принтере' } },
+      { file: 'formation-italienne-salle.mp4', ratio: 810 / 796, poster: 'formation-italienne-salle-poster.jpg', caption: { fr: 'Séance de formation à l’EPAC', en: 'Training session at EPAC', tr: 'EPAC’ta eğitim oturumu', zh: 'EPAC培训现场', ru: 'Занятие в EPAC' } },
+      { file: 'formation-italienne-son.mp4', ratio: 540 / 960, poster: 'formation-italienne-poster.jpg', caption: { fr: 'Sortie de découverte avec les formateurs', en: 'Educational field trip with instructors', tr: 'Eğitmenlerle eğitim gezisi', zh: '与导师一起进行的学习参观', ru: 'Учебная экскурсия с преподавателями' } },
+      { file: 'piece-imprimee.mp4', ratio: 720 / 1280, poster: 'piece-imprimee-poster.jpg', caption: { fr: 'La pièce imprimée en 3D', en: 'The 3D-printed part', tr: '3B baskı parça', zh: '3D打印成品', ru: 'Деталь, напечатанная на 3D-принтере' } },
     ],
     photos: [
       p('it-imprimante.jpg', 'Imprimante 3D utilisée', '3D printer used', 'Kullanılan 3B yazıcı', '使用的3D打印机', 'Используемый 3D-принтер'),

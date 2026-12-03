@@ -33,8 +33,8 @@ function Events() {
           {event.videos && (
             <div className="ev-videos">
               {event.videos.map((video) => (
-                <figure key={video.file} className="ev-video">
-                  <video controls controlsList="nodownload noremoteplayback" disablePictureInPicture playsInline preload="none" poster={`${base}/videos/${video.poster}`} aria-label={t(video.caption)}>
+                <figure key={video.file} className="ev-video" style={{ maxWidth: video.ratio >= 1 ? 460 : 320 }}>
+                  <video style={{ aspectRatio: video.ratio }} controls controlsList="nodownload noremoteplayback" disablePictureInPicture playsInline preload="none" poster={`${base}/videos/${video.poster}`} aria-label={t(video.caption)}>
                     <source src={`${base}/videos/${video.file}`} type="video/mp4" />
                   </video>
                   <figcaption>{t(video.caption)}</figcaption>
