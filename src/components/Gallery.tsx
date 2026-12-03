@@ -50,7 +50,7 @@ function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
     const ratio = item.width && item.height ? `${item.width} / ${item.height}` : undefined;
 
     return (
-        <li ref={ref} className={`gl-item${visible ? ' is-visible' : ''}`} style={{ transitionDelay: `${(index % 3) * 90}ms` }}>
+        <li ref={ref} className={`gl-item${visible ? ' is-visible' : ''}`} style={{ transitionDelay: `${(index % 3) * 90}ms`, ...(item.width && item.height ? { ['--r' as string]: item.width / item.height } : {}) } as React.CSSProperties}>
             <button type="button" className="gl-tile" onClick={onOpen} aria-label={`${t({ fr: 'Agrandir la photo', en: 'Enlarge photo', tr: 'Fotoğrafı büyüt', zh: '放大照片', ru: 'Увеличить фото' })} : ${title}`}>
                 <img
                     src={srcOf(item)}

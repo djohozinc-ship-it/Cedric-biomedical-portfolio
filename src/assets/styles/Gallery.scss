@@ -11,12 +11,13 @@
     --gl-accent: #b9a6ff;
     --gl-chip-active-bg: #f2f4f8;
     --gl-chip-active-fg: #0d1116;
-    --gl-gap: clamp(14px, 1.8vw, 24px);
+    --gl-gap: clamp(10px, 1.2vw, 16px);
+    --gl-row-h: clamp(200px, 21vw, 330px);
 
     width: 100%;
-    max-width: 1440px;
+    max-width: 2000px;
     margin: 0 auto;
-    padding: clamp(64px, 9vw, 120px) clamp(20px, 7vw, 120px);
+    padding: clamp(64px, 9vw, 120px) clamp(16px, 4vw, 64px);
     text-align: left;
     color: var(--gl-fg);
 }
@@ -98,19 +99,29 @@
     opacity: .65;
 }
 
-/* ---------- Grille maçonnerie ---------- */
+/* ---------- Grille en rangées justifiées : chaque rangée est remplie d'un bord à l'autre ---------- */
 
 .gallery-container .gl-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gl-gap);
     margin: 0;
     padding: 0;
     list-style: none;
-    column-count: 3;
-    column-gap: var(--gl-gap);
+}
+
+/* La dernière rangée ne s'étire pas démesurément quand elle contient peu de photos. */
+.gallery-container .gl-grid::after {
+    content: '';
+    flex-grow: 600;
 }
 
 .gallery-container .gl-item {
-    break-inside: avoid;
-    margin: 0 0 var(--gl-gap);
+    /* --r = largeur / hauteur de la photo : toutes les photos d'une rangée ont la même hauteur. */
+    flex: calc(var(--r, 1.5) * 100) 1 calc(var(--r, 1.5) * var(--gl-row-h));
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
     opacity: 0;
     transform: translateY(22px);
     transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
@@ -193,14 +204,6 @@
         opacity: 1;
         transform: none;
     }
-}
-
-@media screen and (max-width: 960px) {
-    .gallery-container .gl-grid { column-count: 2; }
-}
-
-@media screen and (max-width: 560px) {
-    .gallery-container .gl-grid { column-count: 1; }
 }
 
 /* ---------- Visionneuse plein écran (rendue dans <body>, donc hors de .gallery-container) ---------- */
