@@ -51,21 +51,6 @@ export const portfolioEvents: PortfolioEvent[] = [
     ],
   },
   {
-    id: 'respirateur',
-    title: { fr: 'Respirateur de réanimation CARESCAPE R860', en: 'CARESCAPE R860 intensive care ventilator', tr: 'CARESCAPE R860 yoğun bakım solunum cihazı', zh: 'CARESCAPE R860重症监护呼吸机', ru: 'Аппарат ИВЛ CARESCAPE R860 для реанимации' },
-    date: { fr: 'Avril 2026', en: 'April 2026', tr: 'Nisan 2026', zh: '2026年4月', ru: 'Апрель 2026' },
-    description: {
-      fr: 'Formation sur le respirateur de réanimation CARESCAPE R860 (GE Healthcare).',
-      en: 'Training on the CARESCAPE R860 intensive care ventilator (GE Healthcare).',
-      tr: 'CARESCAPE R860 yoğun bakım solunum cihazı (GE Healthcare) eğitimi.',
-      zh: '接受CARESCAPE R860重症监护呼吸机（GE Healthcare）培训。',
-      ru: 'Обучение работе с аппаратом ИВЛ для реанимации CARESCAPE R860 (GE Healthcare).',
-    },
-    photos: [
-      p('respirateur-carescape.jpg', 'Respirateur CARESCAPE R860', 'CARESCAPE R860 ventilator', 'CARESCAPE R860 solunum cihazı', 'CARESCAPE R860呼吸机', 'Аппарат ИВЛ CARESCAPE R860'),
-    ],
-  },
-  {
     id: 'conference-prostate',
     title: { fr: 'Conférence sur le diagnostic du cancer de la prostate par imagerie médicale', en: 'Conference on prostate cancer diagnosis through medical imaging', tr: 'Tıbbi görüntüleme ile prostat kanseri tanısı konferansı', zh: '医学影像诊断前列腺癌主题讲座', ru: 'Конференция о диагностике рака предстательной железы методами медицинской визуализации' },
     date: { fr: 'Novembre 2025', en: 'November 2025', tr: 'Kasım 2025', zh: '2025年11月', ru: 'Ноябрь 2025' },

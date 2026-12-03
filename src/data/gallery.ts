@@ -22,6 +22,10 @@ export type GalleryItem = {
 export const galleryItems: GalleryItem[] = [
     { file: 'maintenance-appareil-ophtalmique.jpg', title: 'Intervention sur une lampe à fente', category: 'Maintenance biomédicale', width: 1200, height: 1600 },
     { file: 'maintenance-carte-electronique.jpg', title: 'Intervention sur une centrifugeuse à hématocrite', category: 'Maintenance biomédicale', width: 1200, height: 1600 },
+    { file: 'concentrateur-oxygene-ouvert.jpg', title: 'Intervention sur un concentrateur d’oxygène', category: 'Maintenance biomédicale', alt: 'Concentrateur d’oxygène ouvert avec ses deux ventilateurs, son compresseur et son alimentation', width: 1200, height: 1600 },
+    { file: 'concentrateur-oxygene-ventilateurs.jpg', title: 'Concentrateur d’oxygène : ventilateurs et compresseur', category: 'Maintenance biomédicale', alt: 'Vue de dessus d’un concentrateur d’oxygène démonté, avec ses ventilateurs et son compresseur', width: 1200, height: 1600 },
+    { file: 'concentrateur-oxygene-carte.jpg', title: 'Concentrateur d’oxygène : carte électronique', category: 'Maintenance biomédicale', alt: 'Carte électronique, câbles et tuyaux à l’intérieur d’un concentrateur d’oxygène', width: 1200, height: 1600 },
+    { file: 'respirateur-carescape.jpg', title: 'Formation sur le respirateur CARESCAPE R860', category: 'Terrain', alt: 'Respirateur de réanimation CARESCAPE R860 de GE Healthcare avec son circuit patient et son humidificateur', width: 1200, height: 1600 },
     { file: 'arduino-capteur.jpg', title: 'Collecte de données physiologique avec le MAX30100', category: 'Électronique', width: 809, height: 1080 },
     { file: 'arduino-travaux-labo.jpg', title: 'Travaux sur Arduino au laboratoire', category: 'Électronique', width: 1600, height: 1200 },
     { file: 'osmoseur-chd-zou.jpg', title: 'Unité de traitement d’eau du CHD-Zou', category: 'Terrain', alt: 'Osmoseur et cuves de traitement d’eau de l’unité de dialyse du CHD-Zou', width: 1600, height: 1200 },

@@ -6,6 +6,10 @@ type Titles = Partial<Record<Exclude<Lang, 'fr'>, string>>;
 export const galleryTitles: Record<string, Titles> = {
     'maintenance-appareil-ophtalmique.jpg': { en: 'Opened ophthalmic device with its lamp lit', tr: 'Lambası yanan açık göz muayene cihazı', zh: '打开的眼科设备，灯泡点亮', ru: 'Открытый офтальмологический прибор с включённой лампой' },
     'maintenance-carte-electronique.jpg': { en: 'Circuit board in an opened device', tr: 'Açık bir cihazın elektronik kartı', zh: '打开设备中的电路板', ru: 'Электронная плата открытого прибора' },
+    'concentrateur-oxygene-ouvert.jpg': { en: 'Work on an oxygen concentrator', tr: 'Oksijen konsantratörü üzerinde müdahale', zh: '氧气浓缩器检修', ru: 'Работа с кислородным концентратором' },
+    'concentrateur-oxygene-ventilateurs.jpg': { en: 'Oxygen concentrator: fans and compressor', tr: 'Oksijen konsantratörü: fanlar ve kompresör', zh: '氧气浓缩器：风扇与压缩机', ru: 'Кислородный концентратор: вентиляторы и компрессор' },
+    'concentrateur-oxygene-carte.jpg': { en: 'Oxygen concentrator: electronic board', tr: 'Oksijen konsantratörü: elektronik kart', zh: '氧气浓缩器：电路板', ru: 'Кислородный концентратор: электронная плата' },
+    'respirateur-carescape.jpg': { en: 'Training on the CARESCAPE R860 ventilator', tr: 'CARESCAPE R860 solunum cihazı eğitimi', zh: 'CARESCAPE R860呼吸机培训', ru: 'Обучение работе с аппаратом ИВЛ CARESCAPE R860' },
     'arduino-capteur.jpg': { en: 'Sensor wired to an Arduino board', tr: 'Arduino kartına bağlı sensör', zh: '连接到Arduino板的传感器', ru: 'Датчик, подключённый к плате Arduino' },
     'arduino-travaux-labo.jpg': { en: 'Arduino work in the lab', tr: 'Laboratuvarda Arduino çalışması', zh: '实验室中的Arduino实践', ru: 'Работа с Arduino в лаборатории' },
     'osmoseur-chd-zou.jpg': { en: 'Water treatment unit at CHD-Zou', tr: 'CHD-Zou su arıtma ünitesi', zh: 'CHD-Zou 水处理装置', ru: 'Установка водоподготовки в CHD-Zou' },
