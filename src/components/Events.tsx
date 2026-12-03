@@ -43,7 +43,7 @@ function Events() {
             </div>
           )}
 
-          <ul className="ev-photos">
+          {event.photos.length > 0 && <ul className="ev-photos">
             {event.photos.map((photo) => (
               <li key={photo.file}>
                 <figure>
@@ -54,7 +54,7 @@ function Events() {
                 </figure>
               </li>
             ))}
-          </ul>
+          </ul>}
         </article>
       ))}
 
