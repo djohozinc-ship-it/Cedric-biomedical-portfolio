@@ -16,7 +16,7 @@ export const portfolioEvents: PortfolioEvent[] = [
   {
     id: 'usst',
     title: { fr: 'Activité scientifique avec l’USST sur un prototype biomédical', en: 'Scientific activity with USST on a biomedical prototype', tr: 'USST ile biyomedikal prototip üzerine bilimsel etkinlik', zh: '与上海理工大学（USST）开展的生物医学样机科研活动', ru: 'Научная работа с USST над биомедицинским прототипом' },
-    date: { fr: '2026 · deux semaines', en: '2026 · two weeks', tr: '2026 · iki hafta', zh: '2026年 · 两周', ru: '2026 · две недели' },
+    date: { fr: 'Juillet 2026 · deux semaines', en: 'July 2026 · two weeks', tr: 'Temmuz 2026 · iki hafta', zh: '2026年7月 · 两周', ru: 'Июль 2026 · две недели' },
     description: {
       fr: 'Participation volontaire pendant deux semaines à une activité scientifique menée avec l’University of Shanghai for Science and Technology (USST), en collaboration avec le département de Génie Biomédical de l’École Polytechnique d’Abomey-Calavi (EPAC). Formation à l’utilisation d’un prototype biomédical, collecte de données physiologiques (signal PPG, taille, poids et pression artérielle) et transmission des données pour leur traitement et l’amélioration du prototype.',
       en: 'Two weeks of voluntary participation in a scientific activity run with the University of Shanghai for Science and Technology (USST), in collaboration with the Biomedical Engineering department of the Polytechnic School of Abomey-Calavi (EPAC). Training on the use of a biomedical prototype, collection of physiological data (PPG signal, height, weight and blood pressure), and transfer of the data for processing and to improve the prototype.',
