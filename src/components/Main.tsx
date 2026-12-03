@@ -23,10 +23,10 @@ function Main() {
 
         <div className="content">
           <div className="social_icons">
-            <a href="https://github.com/djohozinc-ship-it" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <a href="https://github.com/djohozinc-ship-it" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <GitHubIcon />
             </a>
-            <a href="https://www.linkedin.com/in/concepteurdemaintenance" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/concepteurdemaintenance" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <LinkedInIcon />
             </a>
             <a href="mailto:djohozinc@gmail.com" aria-label={t({ fr: 'Envoyer un e-mail', en: 'Send an email', tr: 'E-posta gönder', zh: '发送电子邮件', ru: 'Отправить письмо' })}>
@@ -58,10 +58,10 @@ function Main() {
           </div>
 
           <div className="mobile_social_icons">
-            <a href="https://github.com/djohozinc-ship-it" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <a href="https://github.com/djohozinc-ship-it" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <GitHubIcon />
             </a>
-            <a href="https://www.linkedin.com/in/concepteurdemaintenance" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/concepteurdemaintenance" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <LinkedInIcon />
             </a>
             <a href="mailto:djohozinc@gmail.com" aria-label={t({ fr: 'Envoyer un e-mail', en: 'Send an email', tr: 'E-posta gönder', zh: '发送电子邮件', ru: 'Отправить письмо' })}>

@@ -38,6 +38,8 @@ const labelStyle: React.CSSProperties = {
   fontFamily: 'var(--font-display)',
 };
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 function Contact() {
   const { t } = useLanguage();
   const form = useRef<HTMLFormElement>(null);
@@ -49,12 +51,22 @@ function Contact() {
   const [messageError, setMessageError] = useState(false);
   const [status, setStatus] = useState('');
   const [sending, setSending] = useState(false);
+  const lastSentAt = useRef(0);
+  const openedAt = useRef(Date.now());
 
   const sendEmail = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Anti-spam : champ piège invisible (les robots le remplissent), envoi trop rapide, ou deux envois rapprochés.
+    if (form.current && new FormData(form.current).get('website')) return;
+    const now = Date.now();
+    if (now - openedAt.current < 3000 || now - lastSentAt.current < 30000) {
+      setStatus(t({ fr: 'Merci de patienter quelques secondes avant d’envoyer.', en: 'Please wait a few seconds before sending.', tr: 'Lütfen göndermeden önce birkaç saniye bekleyin.', zh: '请稍等几秒后再发送。', ru: 'Пожалуйста, подождите несколько секунд перед отправкой.' }));
+      return;
+    }
+
     const hasNameError = name.trim() === '';
-    const hasEmailError = email.trim() === '';
+    const hasEmailError = !EMAIL_RE.test(email.trim());
     const hasMessageError = message.trim() === '';
 
     setNameError(hasNameError);
@@ -76,6 +88,7 @@ function Contact() {
       );
 
       setStatus(t({ fr: 'Message envoyé avec succès !', en: 'Message sent successfully!', tr: 'Mesaj başarıyla gönderildi!', zh: '消息发送成功！', ru: 'Сообщение успешно отправлено!' }));
+      lastSentAt.current = Date.now();
       setName('');
       setEmail('');
       setMessage('');
@@ -119,6 +132,7 @@ function Contact() {
                   aria-invalid={nameError}
                   style={fieldStyle}
                   autoComplete="name"
+                  maxLength={80}
                 />
                 {nameError && <small className="contact-error">{t({ fr: 'Veuillez saisir votre nom.', en: 'Please enter your name.', tr: 'Lütfen adınızı girin.', zh: '请输入您的姓名。', ru: 'Пожалуйста, введите ваше имя.' })}</small>}
               </div>
@@ -135,6 +149,7 @@ function Contact() {
                   aria-invalid={emailError}
                   style={fieldStyle}
                   autoComplete="email"
+                  maxLength={120}
                 />
                 {emailError && <small className="contact-error">{t({ fr: 'Veuillez saisir votre adresse e-mail.', en: 'Please enter your email address.', tr: 'Lütfen e-posta adresinizi girin.', zh: '请输入您的电子邮箱。', ru: 'Пожалуйста, введите адрес эл. почты.' })}</small>}
               </div>
@@ -150,8 +165,14 @@ function Contact() {
                 onChange={(e) => { setMessage(e.target.value); setMessageError(false); }}
                 aria-invalid={messageError}
                 style={messageStyle}
+                maxLength={3000}
               />
               {messageError && <small className="contact-error">{t({ fr: 'Veuillez saisir votre message.', en: 'Please enter your message.', tr: 'Lütfen mesajınızı girin.', zh: '请输入您的留言。', ru: 'Пожалуйста, введите сообщение.' })}</small>}
+            </div>
+
+            <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+              <label htmlFor="contact-website">Website</label>
+              <input id="contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
             </div>
 
             <Button type="submit" variant="contained" endIcon={<SendIcon />} disabled={sending}>

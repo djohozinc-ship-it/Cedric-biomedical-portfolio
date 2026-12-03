@@ -13,7 +13,7 @@ function Footer() {
         <a 
           href="https://github.com/djohozinc-ship-it" 
           target="_blank" 
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label="GitHub"
         >
           <GitHubIcon />
@@ -22,7 +22,7 @@ function Footer() {
         <a 
           href="https://www.linkedin.com/in/concepteurdemaintenance" 
           target="_blank" 
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label="LinkedIn"
         >
           <LinkedInIcon />

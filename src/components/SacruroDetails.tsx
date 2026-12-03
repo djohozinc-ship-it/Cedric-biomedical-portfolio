@@ -269,7 +269,7 @@ export default function SacruroDetails() {
               <p>{memoireNote}{memoireSize ? ` · PDF, ${memoireSize}` : ' · PDF'}</p>
             </div>
             <div className="sacruro-memoire-actions">
-              <a className="sacruro-memoire-btn" href={MEMOIRE_URL} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faBookOpen} /> {t({ fr: 'Lire en ligne', en: 'Read online', tr: 'Çevrimiçi oku', zh: '在线阅读', ru: 'Читать онлайн' })}</a>
+              <a className="sacruro-memoire-btn" href={MEMOIRE_URL} target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faBookOpen} /> {t({ fr: 'Lire en ligne', en: 'Read online', tr: 'Çevrimiçi oku', zh: '在线阅读', ru: 'Читать онлайн' })}</a>
               <a className="sacruro-memoire-btn sacruro-memoire-btn--primary" href={MEMOIRE_URL} download={MEMOIRE_FILENAME}><FontAwesomeIcon icon={faDownload} /> {t({ fr: 'Télécharger', en: 'Download', tr: 'İndir', zh: '下载', ru: 'Скачать' })}</a>
             </div>
           </aside>
