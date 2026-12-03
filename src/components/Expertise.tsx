@@ -60,6 +60,9 @@ const tools = [
     "MATLAB",
     "Octave",
     "Blender",
+    "Word",
+    "Excel",
+    "PowerPoint",
     "github"
 ];
 
