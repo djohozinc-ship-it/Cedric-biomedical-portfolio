@@ -51,6 +51,22 @@ export const portfolioEvents: PortfolioEvent[] = [
     ],
   },
   {
+    id: 'conference-prostate',
+    title: { fr: 'Conférence sur le diagnostic du cancer de la prostate par imagerie médicale', en: 'Conference on prostate cancer diagnosis through medical imaging', tr: 'Tıbbi görüntüleme ile prostat kanseri tanısı konferansı', zh: '医学影像诊断前列腺癌主题讲座', ru: 'Конференция о диагностике рака предстательной железы методами медицинской визуализации' },
+    date: { fr: 'Novembre 2025', en: 'November 2025', tr: 'Kasım 2025', zh: '2025年11月', ru: 'Ноябрь 2025' },
+    description: {
+      fr: 'Participation à l’animation d’une conférence sur les technologies d’imagerie médicale utilisées pour le diagnostic du cancer de la prostate. Elle s’est tenue dans le cadre de Novembre bleu, mois de sensibilisation à ce cancer, et était organisée par l’Amicale du Département de Génie Biomédical de l’EPAC.',
+      en: 'Took part in leading a conference on the medical imaging technologies used to diagnose prostate cancer. It was held for Blue November, the awareness month for this cancer, and organised by the Biomedical Engineering Department Alumni Association of EPAC.',
+      tr: 'Prostat kanserinin tanısında kullanılan tıbbi görüntüleme teknolojilerine ilişkin bir konferansın sunumuna katıldım. Konferans, bu kanserle ilgili farkındalık ayı olan Mavi Kasım kapsamında, EPAC Biyomedikal Mühendisliği Bölümü Mezunlar Derneği tarafından düzenlendi.',
+      zh: '参与主持一场关于前列腺癌诊断所用医学影像技术的讲座。讲座在“蓝色十一月”（前列腺癌关注月）期间举行，由EPAC生物医学工程系校友会组织。',
+      ru: 'Участие в проведении конференции о технологиях медицинской визуализации для диагностики рака предстательной железы. Она прошла в рамках «Синего ноября» — месяца осведомлённости об этом раке — и была организована Ассоциацией выпускников кафедры биомедицинской инженерии EPAC.',
+    },
+    videos: [
+      { file: 'conference-prostate.mp4', ratio: 810 / 796, poster: 'conference-prostate-poster.jpg', caption: { fr: 'Extrait de la conférence à l’EPAC', en: 'Excerpt from the conference at EPAC', tr: 'EPAC’taki konferanstan bir bölüm', zh: 'EPAC讲座片段', ru: 'Фрагмент конференции в EPAC' } },
+    ],
+    photos: [],
+  },
+  {
     id: 'italian-training',
     title: { fr: 'Formation en machine learning et impression 3D', en: 'Machine learning and 3D printing training', tr: 'Makine öğrenmesi ve 3B baskı eğitimi', zh: '机器学习与3D打印培训', ru: 'Обучение машинному обучению и 3D-печати' },
     date: { fr: 'Novembre 2025', en: 'November 2025', tr: 'Kasım 2025', zh: '2025年11月', ru: 'Ноябрь 2025' },
@@ -71,21 +87,5 @@ export const portfolioEvents: PortfolioEvent[] = [
       p('it-impression.jpg', 'Impression en cours', 'Print in progress', 'Devam eden baskı', '打印进行中', 'Идёт печать'),
       p('it-piece.jpg', 'Pièce imprimée', 'Printed part', 'Basılan parça', '打印成品', 'Напечатанная деталь'),
     ],
-  },
-  {
-    id: 'conference-prostate',
-    title: { fr: 'Conférence sur le diagnostic du cancer de la prostate par imagerie médicale', en: 'Conference on prostate cancer diagnosis through medical imaging', tr: 'Tıbbi görüntüleme ile prostat kanseri tanısı konferansı', zh: '医学影像诊断前列腺癌主题讲座', ru: 'Конференция о диагностике рака предстательной железы методами медицинской визуализации' },
-    date: { fr: 'Novembre 2025', en: 'November 2025', tr: 'Kasım 2025', zh: '2025年11月', ru: 'Ноябрь 2025' },
-    description: {
-      fr: 'Participation à l’animation d’une conférence sur les technologies d’imagerie médicale utilisées pour le diagnostic du cancer de la prostate. Elle s’est tenue dans le cadre de Novembre bleu, mois de sensibilisation à ce cancer, et était organisée par l’Amicale du Département de Génie Biomédical de l’EPAC.',
-      en: 'Took part in leading a conference on the medical imaging technologies used to diagnose prostate cancer. It was held for Blue November, the awareness month for this cancer, and organised by the Biomedical Engineering Department Alumni Association of EPAC.',
-      tr: 'Prostat kanserinin tanısında kullanılan tıbbi görüntüleme teknolojilerine ilişkin bir konferansın sunumuna katıldım. Konferans, bu kanserle ilgili farkındalık ayı olan Mavi Kasım kapsamında, EPAC Biyomedikal Mühendisliği Bölümü Mezunlar Derneği tarafından düzenlendi.',
-      zh: '参与主持一场关于前列腺癌诊断所用医学影像技术的讲座。讲座在“蓝色十一月”（前列腺癌关注月）期间举行，由EPAC生物医学工程系校友会组织。',
-      ru: 'Участие в проведении конференции о технологиях медицинской визуализации для диагностики рака предстательной железы. Она прошла в рамках «Синего ноября» — месяца осведомлённости об этом раке — и была организована Ассоциацией выпускников кафедры биомедицинской инженерии EPAC.',
-    },
-    videos: [
-      { file: 'conference-prostate.mp4', ratio: 810 / 796, poster: 'conference-prostate-poster.jpg', caption: { fr: 'Extrait de la conférence à l’EPAC', en: 'Excerpt from the conference at EPAC', tr: 'EPAC’taki konferanstan bir bölüm', zh: 'EPAC讲座片段', ru: 'Фрагмент конференции в EPAC' } },
-    ],
-    photos: [],
   },
 ];
