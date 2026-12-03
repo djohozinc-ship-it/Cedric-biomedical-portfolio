@@ -68,14 +68,14 @@ export const portfolioEvents: PortfolioEvent[] = [
   },
   {
     id: 'italian-training',
-    title: { fr: 'Formation en machine learning et impression 3D', en: 'Machine learning and 3D printing training', tr: 'Makine öğrenmesi ve 3B baskı eğitimi', zh: '机器学习与3D打印培训', ru: 'Обучение машинному обучению и 3D-печати' },
-    date: { fr: 'Novembre 2025', en: 'November 2025', tr: 'Kasım 2025', zh: '2025年11月', ru: 'Ноябрь 2025' },
+    title: { fr: 'Formation d’introduction au machine learning et à l’impression 3D', en: 'Introductory training in machine learning and 3D printing', tr: 'Makine öğrenmesi ve 3B baskıya giriş eğitimi', zh: '机器学习与3D打印入门培训', ru: 'Вводное обучение машинному обучению и 3D-печати' },
+    date: { fr: 'Novembre 2025 · deux jours', en: 'November 2025 · two days', tr: 'Kasım 2025 · iki gün', zh: '2025年11月 · 两天', ru: 'Ноябрь 2025 · два дня' },
     description: {
-      fr: 'Formation sur le machine learning et l’impression 3D animée par des formateurs venus d’Italie.',
-      en: 'Training on machine learning and 3D printing led by trainers from Italy.',
-      tr: 'İtalya’dan gelen eğitmenlerin verdiği makine öğrenmesi ve 3B baskı eğitimi.',
-      zh: '由来自意大利的培训师讲授的机器学习与3D打印培训。',
-      ru: 'Обучение машинному обучению и 3D-печати, проведённое преподавателями из Италии.',
+      fr: 'Formation d’introduction de deux jours au machine learning et à l’impression 3D, animée par des formateurs venus d’Italie.',
+      en: 'Two-day introductory training in machine learning and 3D printing, led by trainers from Italy.',
+      tr: 'İtalya’dan gelen eğitmenlerin verdiği, iki gün süren makine öğrenmesi ve 3B baskıya giriş eğitimi.',
+      zh: '由来自意大利的培训师讲授的为期两天的机器学习与3D打印入门培训。',
+      ru: 'Двухдневное вводное обучение машинному обучению и 3D-печати, проведённое преподавателями из Италии.',
     },
     videos: [
       { file: 'formation-italienne-son.mp4', ratio: 540 / 960, poster: 'formation-italienne-poster.jpg', caption: { fr: 'Sortie de découverte avec les formateurs', en: 'Educational field trip with instructors', tr: 'Eğitmenlerle eğitim gezisi', zh: '与导师一起进行的学习参观', ru: 'Учебная экскурсия с преподавателями' } },
