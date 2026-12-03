@@ -143,7 +143,7 @@ h1, h2, h3, h4, h5, p {
 }
 
 .items-container {
-  padding: 5% 10%;
+  padding: clamp(36px, 5vw, 64px) 10%;
   width: 100%;
   max-width: 1600px;
   text-align: left;
@@ -225,7 +225,7 @@ h1, h2, h3, h4, h5, p {
   }
 
   .items-container {
-    padding: 12% 6%;
+    padding: 40px 6%;
   }
 }
 
