@@ -83,6 +83,9 @@ export const portfolioEvents: PortfolioEvent[] = [
       zh: '参与主持一场关于前列腺癌诊断所用医学影像技术的讲座。讲座在“蓝色十一月”（前列腺癌关注月）期间举行，由EPAC生物医学工程系校友会组织。',
       ru: 'Участие в проведении конференции о технологиях медицинской визуализации для диагностики рака предстательной железы. Она прошла в рамках «Синего ноября» — месяца осведомлённости об этом раке — и была организована Ассоциацией выпускников кафедры биомедицинской инженерии EPAC.',
     },
+    videos: [
+      { file: 'conference-prostate.mp4', poster: 'conference-prostate-poster.jpg', caption: { fr: 'Extrait de la conférence à l’EPAC', en: 'Excerpt from the conference at EPAC', tr: 'EPAC’taki konferanstan bir bölüm', zh: 'EPAC讲座片段', ru: 'Фрагмент конференции в EPAC' } },
+    ],
     photos: [],
   },
 ];
