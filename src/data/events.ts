@@ -62,6 +62,7 @@ export const portfolioEvents: PortfolioEvent[] = [
       ru: 'Обучение машинному обучению и 3D-печати, проведённое преподавателями из Италии.',
     },
     videos: [
+      { file: 'formation-italienne-salle.mp4', poster: 'formation-italienne-salle-poster.jpg', caption: { fr: 'Séance de formation à l’EPAC', en: 'Training session at EPAC', tr: 'EPAC’ta eğitim oturumu', zh: 'EPAC培训现场', ru: 'Занятие в EPAC' } },
       { file: 'formation-italienne-son.mp4', poster: 'formation-italienne-poster.jpg', caption: { fr: 'Sortie de découverte avec les formateurs', en: 'Educational field trip with instructors', tr: 'Eğitmenlerle eğitim gezisi', zh: '与导师一起进行的学习参观', ru: 'Учебная экскурсия с преподавателями' } },
       { file: 'piece-imprimee.mp4', poster: 'piece-imprimee-poster.jpg', caption: { fr: 'La pièce imprimée en 3D', en: 'The 3D-printed part', tr: '3B baskı parça', zh: '3D打印成品', ru: 'Деталь, напечатанная на 3D-принтере' } },
     ],
@@ -83,9 +84,6 @@ export const portfolioEvents: PortfolioEvent[] = [
       zh: '参与主持一场关于前列腺癌诊断所用医学影像技术的讲座。讲座在“蓝色十一月”（前列腺癌关注月）期间举行，由EPAC生物医学工程系校友会组织。',
       ru: 'Участие в проведении конференции о технологиях медицинской визуализации для диагностики рака предстательной железы. Она прошла в рамках «Синего ноября» — месяца осведомлённости об этом раке — и была организована Ассоциацией выпускников кафедры биомедицинской инженерии EPAC.',
     },
-    videos: [
-      { file: 'conference-prostate.mp4', poster: 'conference-prostate-poster.jpg', caption: { fr: 'Extrait de la conférence à l’EPAC', en: 'Excerpt from the conference at EPAC', tr: 'EPAC’taki konferanstan bir bölüm', zh: 'EPAC讲座片段', ru: 'Фрагмент конференции в EPAC' } },
-    ],
     photos: [],
   },
 ];
