@@ -18,6 +18,7 @@ export const galleryTitles: Record<string, Titles> = {
     'aspirateur-tracheal.jpg': { en: 'Tracheal suction unit', tr: 'Trakeal aspiratör', zh: '气管吸引器', ru: 'Трахеальный аспиратор' },
     'bistouri-pedales.jpg': { en: 'Pedals of an electrosurgical unit', tr: 'Elektrokoter pedalları', zh: '高频电刀脚踏开关', ru: 'Педали электрохирургического аппарата' },
     'bistouri-generateur.jpg': { en: 'Work on an electrosurgical generator', tr: 'Elektrokoter jeneratörü üzerinde müdahale', zh: '高频电刀主机检修', ru: 'Работа с генератором электрохирургического аппарата' },
+    'oxymetre-pouls.jpg': { en: 'Pulse oximeter', tr: 'Nabız oksimetresi', zh: '指夹式脉搏血氧仪', ru: 'Пульсоксиметр' },
     'respirateur-carescape.jpg': { en: 'Training on the CARESCAPE R860 ventilator', tr: 'CARESCAPE R860 solunum cihazı eğitimi', zh: 'CARESCAPE R860呼吸机培训', ru: 'Обучение работе с аппаратом ИВЛ CARESCAPE R860' },
     'arduino-capteur.jpg': { en: 'Sensor wired to an Arduino board', tr: 'Arduino kartına bağlı sensör', zh: '连接到Arduino板的传感器', ru: 'Датчик, подключённый к плате Arduino' },
     'arduino-travaux-labo.jpg': { en: 'Arduino work in the lab', tr: 'Laboratuvarda Arduino çalışması', zh: '实验室中的Arduino实践', ru: 'Работа с Arduino в лаборатории' },
