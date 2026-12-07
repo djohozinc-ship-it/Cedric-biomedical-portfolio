@@ -75,6 +75,20 @@ export const certificationGroups: CertificationGroup[] = [
     label: { fr: 'Électronique et électrotechnique', en: 'Electronics and electrical engineering', tr: 'Elektronik ve elektroteknik', zh: '电子与电气技术', ru: 'Электроника и электротехника' },
     items: [
       {
+        id: 'aavico-test-mesure', title: 'Équipement d’essai et de mesure', issuer: 'AAVICO Académie',
+        date: { fr: '7 décembre 2026', en: '7 December 2026', tr: '7 Aralık 2026', zh: '2026年12月7日', ru: '7 декабря 2026' },
+        year: 2026,
+        kind: { fr: 'Certificat d’achèvement, cours débutant de 3 h', en: 'Certificate of completion, 3-hour beginner course', tr: 'Tamamlama sertifikası, 3 saatlik başlangıç dersi', zh: '结业证书，3小时入门课程', ru: 'Сертификат о прохождении, начальный курс 3 часа' },
+        details: {
+          fr: '20 leçons terminées, 5 évaluations sur 5 réussies, score moyen de 96 %.',
+          en: '20 lessons completed, 5 out of 5 assessments passed, average score of 96%.',
+          tr: '20 ders tamamlandı, 5 değerlendirmenin 5’i geçildi, ortalama puan %96.',
+          zh: '完成20节课程，5项测评全部通过，平均得分96%。',
+          ru: 'Пройдено 20 уроков, сдано 5 из 5 тестов, средний балл 96 %.',
+        },
+        image: 'aavico-test-mesure.jpg',
+      },
+      {
         id: 'openlearn', title: 'An introduction to electronics', issuer: 'OpenLearn (The Open University)',
         date: { fr: '26 août 2026', en: '26 August 2026', tr: '26 Ağustos 2026', zh: '2026年8月26日', ru: '26 августа 2026' },
         year: 2026,
