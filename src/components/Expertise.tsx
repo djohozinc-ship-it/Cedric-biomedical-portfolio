@@ -40,10 +40,9 @@ const electronicsSkills: Tr[] = [
 ];
 
 const roboticsSkills: Tr[] = [
-    { fr: "Instrumentation biomédicale", en: "Biomedical instrumentation", tr: "Biyomedikal enstrümantasyon", zh: "生物医学仪器", ru: "Биомедицинское приборостроение" },
-    { fr: "ROS / ROS 2" },
     { fr: "Python & C++", en: "Python & C++", tr: "Python ve C++", zh: "Python 与 C++", ru: "Python и C++" },
     { fr: "OpenCV" },
+    { fr: "MediaPipe" },
     { fr: "Systèmes embarqués", en: "Embedded systems", tr: "Gömülü sistemler", zh: "嵌入式系统", ru: "Встраиваемые системы" },
     { fr: "Cinématique et commande de moteurs", en: "Kinematics and motor control", tr: "Kinematik ve motor kontrolü", zh: "运动学与电机控制", ru: "Кинематика и управление двигателями" },
     { fr: "Acquisition et traitement du signal", en: "Signal acquisition and processing", tr: "Sinyal toplama ve işleme", zh: "信号采集与处理", ru: "Сбор и обработка сигналов" }
@@ -121,11 +120,11 @@ function Expertise() {
                     <h3>{t({ fr: 'Instrumentation biomédicale', en: 'Biomedical instrumentation', tr: 'Biyomedikal enstrümantasyon', zh: '生物医学仪器', ru: 'Биомедицинское приборостроение' })}</h3>
                     <p>
                         {t({
-                            fr: "Conception de systèmes de mesure et d'assistance au service du soin, associant capteurs, acquisition et traitement du signal, actionneurs, ROS, vision artificielle et systèmes embarqués (projets MOR-EYES et assistance médicale).",
-                            en: "Design of measurement and assistive systems serving patient care, combining sensors, signal acquisition and processing, actuators, ROS, computer vision and embedded systems (MOR-EYES and medical assistance projects).",
-                            tr: "Sağlık hizmetine yönelik ölçüm ve yardımcı sistemlerin tasarımı; sensörler, sinyal toplama ve işleme, eyleyiciler, ROS, bilgisayarlı görü ve gömülü sistemleri bir araya getirir (MOR-EYES ve tıbbi yardım projeleri).",
-                            zh: "设计服务于医疗护理的测量与辅助系统，融合传感器、信号采集与处理、执行器、ROS、机器视觉和嵌入式系统（MOR-EYES及医疗辅助项目）。",
-                            ru: "Проектирование измерительных и вспомогательных систем для медицинской помощи: датчики, сбор и обработка сигналов, исполнительные механизмы, ROS, компьютерное зрение и встраиваемые системы (проекты MOR-EYES и медицинской помощи)."
+                            fr: "Conception de systèmes de mesure et d'assistance au service du soin : capteurs, acquisition et traitement du signal (EMG, PPG), vision artificielle et systèmes embarqués. Appliquée dans mes projets MorEyes, EMG et rythme cardiaque par PPG.",
+                            en: "Design of measurement and assistive systems serving patient care: sensors, signal acquisition and processing (EMG, PPG), computer vision and embedded systems. Applied in my MorEyes, EMG and PPG heart-rate projects.",
+                            tr: "Sağlık hizmetine yönelik ölçüm ve yardımcı sistemlerin tasarımı: sensörler, sinyal toplama ve işleme (EMG, PPG), bilgisayarlı görü ve gömülü sistemler. MorEyes, EMG ve PPG ile kalp atış hızı projelerimde uygulanmıştır.",
+                            zh: "设计服务于医疗护理的测量与辅助系统：传感器、信号采集与处理（EMG、PPG）、机器视觉和嵌入式系统。应用于我的MorEyes、EMG和PPG心率测量项目。",
+                            ru: "Проектирование измерительных и вспомогательных систем для медицинской помощи: датчики, сбор и обработка сигналов (ЭМГ, ФПГ), компьютерное зрение и встраиваемые системы. Применено в моих проектах MorEyes, ЭМГ и измерения пульса по ФПГ.",
                         })}
                     </p>
                     <div className="flex-chips">
