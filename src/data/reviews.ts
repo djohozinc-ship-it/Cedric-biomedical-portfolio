@@ -33,4 +33,11 @@ export const reviews: Review[] = [
     comment: 'Portfolio qui met véritablement en valeur l’ingénieur ! L’ingénieur biomédical qu’il vous faut pour donner vie à vos projets.',
     date: { fr: 'Décembre 2026', en: 'December 2026', tr: 'Aralık 2026', zh: '2026年12月', ru: 'Декабрь 2026' },
   },
+  {
+    id: 'marielle-2026-12',
+    name: 'Marielle',
+    rating: 5,
+    comment: 'Portfolio bien structuré et clair. Profil très intéressant. Je vous le recommande à coup sûr.',
+    date: { fr: 'Décembre 2026', en: 'December 2026', tr: 'Aralık 2026', zh: '2026年12月', ru: 'Декабрь 2026' },
+  },
 ];
