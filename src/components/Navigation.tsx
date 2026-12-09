@@ -56,7 +56,16 @@ function Navigation({parentToChild, modeChange}: any) {
 
 
   const drawer = (
-    <Box className="navigation-bar-responsive" onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
+    <Box
+      className="navigation-bar-responsive"
+      onClick={handleDrawerToggle}
+      sx={{
+        textAlign: 'center',
+        color: mode === 'dark' ? '#f8f9fa' : '#0d1116',
+        '& p, & span': { color: 'inherit' },
+        '& .MuiListItemButton-root, & .MuiListItemText-primary': { color: 'inherit' },
+      }}
+    >
       <p className="mobile-menu-top"><ListIcon/>Menu</p>
       <Divider />
       <List>
@@ -117,7 +126,12 @@ function Navigation({parentToChild, modeChange}: any) {
           ModalProps={{ keepMounted: true }}
           sx={{
             display: { xs: 'block', sm: 'none' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
+            '& .MuiDrawer-paper': {
+              boxSizing: 'border-box',
+              width: drawerWidth,
+              backgroundColor: mode === 'dark' ? '#0d1116' : '#f8f9fa',
+              color: mode === 'dark' ? '#f8f9fa' : '#0d1116',
+            },
           }}
         >
           {drawer}
