@@ -12,16 +12,35 @@
 
 .rv-summary { display: flex; align-items: center; gap: 6px; margin: 16px 0; font-size: 1.1rem; }
 
-.rv-list { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.rv-card {
-  padding: 18px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  p { margin: 8px 0 0; max-width: none; overflow-wrap: anywhere; }
+.rv-list { list-style: none; padding: 0; margin: 0 0 32px; display: block; }
+.rv-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.28);
+  &:first-child { border-top: 1px solid rgba(127, 127, 127, 0.28); }
 }
-.rv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-.rv-date { margin-left: auto; font-size: 0.85rem; opacity: 0.65; }
+.rv-avatar {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+.rv-content { min-width: 0; flex: 1; }
+.rv-name { display: block; font-size: 1.05rem; }
+.rv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 2px; }
+.rv-meta .rv-stars { margin-right: 0; font-size: 1rem; }
+.rv-date { font-size: 0.85rem; opacity: 0.65; }
+.rv-content p { margin: 8px 0 0; max-width: none; overflow-wrap: anywhere; }
 
 .rv-form { position: relative; margin-top: 24px; display: grid; gap: 18px; }
 .rv-form label span:first-child { display: block; margin-bottom: 6px; font-size: 0.95rem; }
@@ -74,5 +93,12 @@
 @media (max-width: 640px) {
   .rv-row { grid-template-columns: 1fr; }
   .rv-form button[type='submit'] { justify-self: stretch; }
-  .rv-date { margin-left: 0; width: 100%; }
+  .rv-item { gap: 12px; }
+  .rv-avatar { width: 40px; height: 40px; font-size: 1.1rem; }
 }
+
+/* Couleurs explicites : les règles globales (strong, span, legend) imposeraient du noir en mode sombre. */
+#reviews .rv-name, #reviews .rv-date, #reviews .rv-rating legend { color: #f2f4f8; }
+.light-mode #reviews .rv-name, .light-mode #reviews .rv-date, .light-mode #reviews .rv-rating legend { color: #0d1116; }
+.light-mode #reviews .rv-stars span:not(.on),
+.light-mode #reviews .rv-picker label:not(.on) { color: rgba(13, 17, 22, 0.28); }

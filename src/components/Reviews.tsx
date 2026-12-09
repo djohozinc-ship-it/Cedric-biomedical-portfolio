@@ -42,6 +42,20 @@ function Stars({ value }: { value: number }) {
   );
 }
 
+// Avatar façon Google Play : initiale du prénom sur un fond de couleur stable pour un même nom.
+const AVATAR_COLORS = ['#1a73e8', '#0b8043', '#c5221f', '#8e24aa', '#e8710a', '#00796b', '#5f6368', '#3949ab'];
+
+function initialOf(name: string): string {
+  const first = Array.from(name.trim().replace(/^[^\p{L}\p{N}]+/u, ''))[0];
+  return first ? first.toLocaleUpperCase() : '?';
+}
+
+function avatarColor(name: string): string {
+  let hash = 0;
+  for (const ch of name.trim().toLowerCase()) hash = (hash * 31 + ch.codePointAt(0)!) >>> 0;
+  return AVATAR_COLORS[hash % AVATAR_COLORS.length];
+}
+
 function Reviews() {
   const { t } = useLanguage();
   const form = useRef<HTMLFormElement>(null);
@@ -112,14 +126,17 @@ function Reviews() {
               </p>
               <ul className="rv-list">
                 {reviews.map((r) => (
-                  <li key={r.id} className="rv-card">
-                    <div className="rv-head">
-                      <strong>{r.name}</strong>
-                      <Stars value={r.rating} />
-                      <span className="rv-sr">{r.rating} {t(tr.star)}</span>
-                      <span className="rv-date">{t(r.date)}</span>
+                  <li key={r.id} className="rv-item">
+                    <span className="rv-avatar" style={{ background: avatarColor(r.name) }} aria-hidden="true">{initialOf(r.name)}</span>
+                    <div className="rv-content">
+                      <strong className="rv-name">{r.name}</strong>
+                      <div className="rv-meta">
+                        <Stars value={r.rating} />
+                        <span className="rv-sr">{r.rating} {t(tr.star)}</span>
+                        <span className="rv-date">{t(r.date)}</span>
+                      </div>
+                      <p>{r.comment}</p>
                     </div>
-                    <p>{r.comment}</p>
                   </li>
                 ))}
               </ul>
