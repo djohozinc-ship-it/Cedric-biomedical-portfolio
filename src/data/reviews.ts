@@ -26,4 +26,11 @@ export const reviews: Review[] = [
     comment: 'Excellent portfolio, bien organisé et riche en compétences. Je recommande fortement.',
     date: { fr: 'Décembre 2026', en: 'December 2026', tr: 'Aralık 2026', zh: '2026年12月', ru: 'Декабрь 2026' },
   },
+  {
+    id: 'caleb-hounyo-2026-12',
+    name: 'Caleb HOUNYO',
+    rating: 5,
+    comment: 'Portfolio qui met véritablement en valeur l’ingénieur ! L’ingénieur biomédical qu’il vous faut pour donner vie à vos projets.',
+    date: { fr: 'Décembre 2026', en: 'December 2026', tr: 'Aralık 2026', zh: '2026年12月', ru: 'Декабрь 2026' },
+  },
 ];
