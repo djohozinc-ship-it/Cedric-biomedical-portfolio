@@ -12,6 +12,13 @@ export type Review = {
 
 export const reviews: Review[] = [
   {
+    id: 'firmin-2026-12',
+    name: 'Firmin',
+    rating: 4,
+    comment: 'Excellent portfolio professionnel, moderne et bien structuré qui met efficacement en valeur les compétences et les réalisations dans le domaine du génie biomédical.',
+    date: { fr: 'Décembre 2026', en: 'December 2026', tr: 'Aralık 2026', zh: '2026年12月', ru: 'Декабрь 2026' },
+  },
+  {
     id: 'enock-2026-12',
     name: 'Enock',
     rating: 5,
