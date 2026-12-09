@@ -117,16 +117,11 @@ function AppContent() {
     });
     const [hash, setHash] = useState(window.location.hash);
 
-    // Restaure la position après actualisation, une fois les sections différées montées.
+    // Enregistre continuellement la position et la restaure après le montage des sections différées.
     useEffect(() => {
         const key = 'portfolio-scroll-position';
-        const savePosition = () => {
-            try { sessionStorage.setItem(key, String(window.scrollY)); } catch { /* stockage indisponible */ }
-        };
         const previousRestoration = window.history.scrollRestoration;
         window.history.scrollRestoration = 'manual';
-        window.addEventListener('pagehide', savePosition);
-        window.addEventListener('beforeunload', savePosition);
 
         let saved = 0;
         try {
@@ -134,30 +129,74 @@ function AppContent() {
             if (raw !== null) saved = Math.max(0, Number(raw) || 0);
         } catch { /* stockage indisponible */ }
 
-        if (saved > 0) {
-            window.dispatchEvent(new Event('portfolio:preload'));
-            let attempts = 0;
-            let lastHeight = 0;
-            let stable = 0;
-            const restore = () => {
-                const height = document.documentElement.scrollHeight;
-                stable = height === lastHeight ? stable + 1 : 0;
-                lastHeight = height;
-                window.scrollTo({ top: saved, left: 0, behavior: 'auto' });
-                attempts += 1;
-                // Les composants différés peuvent mettre quelques secondes à se monter.
-                if ((stable < 4 || attempts < 8) && attempts < 50) window.setTimeout(restore, 100);
-                else {
+        let saveFrame = 0;
+        const savePosition = () => {
+            if (saveFrame) return;
+            saveFrame = window.requestAnimationFrame(() => {
+                saveFrame = 0;
+                try { sessionStorage.setItem(key, String(window.scrollY)); } catch { /* stockage indisponible */ }
+            });
+        };
+        const saveImmediately = () => {
+            try { sessionStorage.setItem(key, String(window.scrollY)); } catch { /* stockage indisponible */ }
+        };
+
+        window.addEventListener('scroll', savePosition, { passive: true });
+        window.addEventListener('pagehide', saveImmediately);
+        window.addEventListener('beforeunload', saveImmediately);
+
+        let frame = 0;
+        let attempts = 0;
+        let resizeObserver: ResizeObserver | undefined;
+        let cancelled = false;
+
+        const restorePosition = () => {
+            if (cancelled || saved <= 0) return;
+            window.scrollTo(0, saved);
+            attempts += 1;
+            if (Math.abs(window.scrollY - saved) > 2 && attempts < 180) {
+                frame = window.requestAnimationFrame(restorePosition);
+            } else if (attempts >= 180) {
+                try { sessionStorage.removeItem(key); } catch { /* stockage indisponible */ }
+            } else {
+                // La position est atteinte : on conserve la valeur jusqu'à stabilisation de la page.
+                window.setTimeout(() => {
+                    if (cancelled) return;
+                    window.scrollTo(0, saved);
                     try { sessionStorage.removeItem(key); } catch { /* stockage indisponible */ }
-                }
+                }, 700);
+            }
+        };
+
+        if (saved > 0) {
+            // Les sections différées doivent être montées avant de calculer la hauteur finale.
+            window.dispatchEvent(new Event('portfolio:preload'));
+            resizeObserver = new ResizeObserver(() => {
+                window.scrollTo(0, saved);
+            });
+            resizeObserver.observe(document.body);
+
+            const beginRestore = () => {
+                if (!cancelled) frame = window.requestAnimationFrame(restorePosition);
             };
-            window.setTimeout(restore, 150);
+            if (document.fonts?.ready) {
+                document.fonts.ready.then(beginRestore);
+            } else {
+                beginRestore();
+            }
+            // Secours pour les navigateurs mobiles qui terminent tardivement le chargement.
+            window.setTimeout(beginRestore, 250);
         }
 
         return () => {
-            savePosition();
-            window.removeEventListener('pagehide', savePosition);
-            window.removeEventListener('beforeunload', savePosition);
+            cancelled = true;
+            if (saveFrame) window.cancelAnimationFrame(saveFrame);
+            if (frame) window.cancelAnimationFrame(frame);
+            resizeObserver?.disconnect();
+            saveImmediately();
+            window.removeEventListener('scroll', savePosition);
+            window.removeEventListener('pagehide', saveImmediately);
+            window.removeEventListener('beforeunload', saveImmediately);
             window.history.scrollRestoration = previousRestoration;
         };
     }, []);
