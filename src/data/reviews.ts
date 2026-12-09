@@ -12,6 +12,13 @@ export type Review = {
 
 export const reviews: Review[] = [
   {
+    id: 'enock-2026-12',
+    name: 'Enock',
+    rating: 5,
+    comment: 'Super. Du courage frère 👊',
+    date: { fr: 'Décembre 2026', en: 'December 2026', tr: 'Aralık 2026', zh: '2026年12月', ru: 'Декабрь 2026' },
+  },
+  {
     id: 'joel-hounmenou-2026-12',
     name: 'Joël HOUNMENOU',
     rating: 4,
