@@ -116,6 +116,54 @@ function AppContent() {
         }
     });
     const [hash, setHash] = useState(window.location.hash);
+
+    // Restaure la position après actualisation, une fois les sections différées montées.
+    useEffect(() => {
+        const key = 'portfolio-scroll-position';
+        const savePosition = () => {
+            try { sessionStorage.setItem(key, String(window.scrollY)); } catch { /* stockage indisponible */ }
+        };
+        const previousRestoration = window.history.scrollRestoration;
+        window.history.scrollRestoration = 'manual';
+        window.addEventListener('pagehide', savePosition);
+        window.addEventListener('beforeunload', savePosition);
+
+        let saved = 0;
+        try {
+            const raw = sessionStorage.getItem(key);
+            if (raw !== null) saved = Math.max(0, Number(raw) || 0);
+        } catch { /* stockage indisponible */ }
+
+        if (saved > 0) {
+            window.dispatchEvent(new Event('portfolio:preload'));
+            let frames = 0;
+            let lastHeight = 0;
+            let stable = 0;
+            const restore = () => {
+                const height = document.documentElement.scrollHeight;
+                stable = height === lastHeight ? stable + 1 : 0;
+                lastHeight = height;
+                window.scrollTo({ top: saved, left: 0, behavior: 'auto' });
+                frames += 1;
+                if ((stable < 3 || frames < 5) && frames < 40) window.requestAnimationFrame(restore);
+                else {
+                    try { sessionStorage.removeItem(key); } catch { /* stockage indisponible */ }
+                }
+            };
+            window.requestAnimationFrame(() => window.requestAnimationFrame(restore));
+        }
+
+        return () => {
+            savePosition();
+            window.removeEventListener('pagehide', savePosition);
+            window.removeEventListener('beforeunload', savePosition);
+            window.history.scrollRestoration = previousRestoration;
+        };
+    }, []);
+
+    useEffect(() => {
+        document.body.dataset.portfolioTheme = mode;
+    }, [mode]);
     const isProjectPage = hash.startsWith('#/project/');
     const isSacruroPage = hash === '#/project/sacruro';
     const isPPGPage = hash === '#/project/ppg-computer-vision';
