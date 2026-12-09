@@ -16,8 +16,6 @@ export type CertificationGroup = { id: string; label: Tr; items: Certification[]
 
 const certificate: Tr = { fr: 'Certificat', en: 'Certificate', tr: 'Sertifika', zh: '证书', ru: 'Сертификат' };
 
-const internship: Tr = { fr: 'Attestation de stage', en: 'Internship certificate', tr: 'Staj belgesi', zh: '实习证明', ru: 'Свидетельство о стажировке' };
-
 export const certificationGroups: CertificationGroup[] = [
   {
     id: 'challenges',
@@ -29,44 +27,6 @@ export const certificationGroups: CertificationGroup[] = [
         year: 2026, featured: true,
         kind: { fr: 'Certificat de participation', en: 'Certificate of participation', tr: 'Katılım sertifikası', zh: '参与证书', ru: 'Сертификат участника' },
         image: 'nasa-space-apps-2026.jpg',
-      },
-    ],
-  },
-  {
-    id: 'internships',
-    label: { fr: 'Attestations de stage', en: 'Internship certificates', tr: 'Staj belgeleri', zh: '实习证明', ru: 'Свидетельства о стажировках' },
-    items: [
-      {
-        id: 'chd-2026', title: 'Stage en maintenance biomédicale et hospitalière', issuer: 'CHD-Zou — Direction de l’Équipement et de la Maintenance',
-        date: { fr: '23 mars – 12 juin 2026', en: '23 March – 12 June 2026', tr: '23 Mart – 12 Haziran 2026', zh: '2026年3月23日至6月12日', ru: '23 марта – 12 июня 2026' },
-        year: 2026,
-        kind: internship,
-      },
-      {
-        id: 'chd-2025', title: 'Stage pratique', issuer: 'CHD-Zou — Direction des Équipements et de la Maintenance',
-        date: { fr: '11 août – 5 septembre 2025', en: '11 August – 5 September 2025', tr: '11 Ağustos – 5 Eylül 2025', zh: '2025年8月11日至9月5日', ru: '11 августа – 5 сентября 2025' },
-        year: 2025,
-        kind: internship,
-      },
-      {
-        id: 'cove-2024', title: 'Stage en maintenance des équipements', issuer: 'Hôpital de Zone de Covè',
-        date: { fr: '12 août – 6 septembre 2024', en: '12 August – 6 September 2024', tr: '12 Ağustos – 6 Eylül 2024', zh: '2024年8月12日至9月6日', ru: '12 августа – 6 сентября 2024' },
-        year: 2024,
-        kind: internship,
-      },
-      {
-        id: 'serib', title: 'Moteurs électriques et rembobinage', issuer: 'SERIB',
-        date: { fr: '25 juillet – 1er septembre 2022', en: '25 July – 1 September 2022', tr: '25 Temmuz – 1 Eylül 2022', zh: '2022年7月25日至9月1日', ru: '25 июля – 1 сентября 2022' },
-        year: 2022,
-        kind: internship,
-        details: {
-          fr: 'Montage et démontage des moteurs électriques, entretien, rembobinage.',
-          en: 'Assembly and disassembly of electric motors, maintenance, rewinding.',
-          tr: 'Elektrik motorlarının montajı ve demontajı, bakım, yeniden sarım.',
-          zh: '电动机的装配与拆卸、保养、重绕。',
-          ru: 'Сборка и разборка электродвигателей, обслуживание, перемотка.',
-        },
-        image: 'serib-attestation-stage.jpg',
       },
     ],
   },
