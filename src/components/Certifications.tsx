@@ -9,6 +9,18 @@ import '../assets/styles/Certifications.css';
 const srcOf = (item: Certification) => `${process.env.PUBLIC_URL || ''}/images/certifications/${item.image}`;
 const ALL = 'all';
 
+const certificateTitles: Record<string, Tr> = {
+  'aavico-test-mesure': { fr: 'Équipement d’essai et de mesure', en: 'Testing and measurement equipment', tr: 'Test ve ölçüm ekipmanları', zh: '测试与测量设备', ru: 'Испытательное и измерительное оборудование' },
+  'cefore': { fr: 'Formation en électronique et électrotechnique', en: 'Electronics and electrical engineering training', tr: 'Elektronik ve elektroteknik eğitimi', zh: '电子与电气技术培训', ru: 'Обучение электронике и электротехнике' },
+  'force-n': { fr: 'Intelligence artificielle pour tous', en: 'Artificial intelligence for everyone', tr: 'Herkes için yapay zekâ', zh: '人人都能学的人工智能', ru: 'Искусственный интеллект для всех' },
+  'openlearn': { fr: 'Introduction à l’électronique', en: 'An introduction to electronics', tr: 'Elektroniğe giriş', zh: '电子学入门', ru: 'Введение в электронику' },
+  'prompt': { fr: 'Ingénierie des prompts', en: 'Prompt engineering', tr: 'İstem mühendisliği', zh: '提示工程', ru: 'Промпт-инжиниринг' },
+  'dataviz': { fr: 'Visualisez vos données', en: 'Visualize your data', tr: 'Verilerinizi görselleştirin', zh: '数据可视化', ru: 'Визуализация данных' },
+};
+const certificateTitle = (item: Certification, translate: (value: Tr) => string) =>
+  translate(certificateTitles[item.id] ?? { fr: item.title });
+
+
 // Chiffres du bandeau : calculés depuis les données, jamais écrits à la main.
 // L'année ne compte que si le document en porte une (les certificats Anthropic n'en ont pas).
 const allItems = certificationGroups.flatMap((group) => group.items);
@@ -67,7 +79,7 @@ function CertCard({ item, order, onOpen }: { item: Certification; order: number;
       )}
       <div className="cert-body">
         <p className="cert-kind">{t(item.kind)}</p>
-        <h4>{item.title}</h4>
+        <h4>{certificateTitle(item, t)}</h4>
         <p className="cert-issuer">{item.issuer}</p>
         {item.date && <p className="cert-meta">{t(item.date)}</p>}
         {item.details && <p className="cert-details">{t(item.details)}</p>}
@@ -167,10 +179,10 @@ function CertViewer({ items, index, onClose, onChange }: ViewerProps) {
       )}
 
       <figure className="cert-viewer-stage" onClick={(event) => event.stopPropagation()}>
-        <img key={item.id} src={srcOf(item)} alt={`${item.title} — ${item.issuer}`} />
+        <img key={item.id} src={srcOf(item)} alt={`${certificateTitle(item, t)} — ${item.issuer}`} />
         <figcaption>
           <span className="cert-viewer-kind">{t(item.kind)}</span>
-          <span className="cert-viewer-title">{item.title}</span>
+          <span className="cert-viewer-title">{certificateTitle(item, t)}</span>
           <span className="cert-viewer-sub">{item.issuer}{item.date ? ` · ${t(item.date)}` : ''}</span>
         </figcaption>
       </figure>
