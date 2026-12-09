@@ -136,7 +136,7 @@ function AppContent() {
 
         if (saved > 0) {
             window.dispatchEvent(new Event('portfolio:preload'));
-            let frames = 0;
+            let attempts = 0;
             let lastHeight = 0;
             let stable = 0;
             const restore = () => {
@@ -144,13 +144,14 @@ function AppContent() {
                 stable = height === lastHeight ? stable + 1 : 0;
                 lastHeight = height;
                 window.scrollTo({ top: saved, left: 0, behavior: 'auto' });
-                frames += 1;
-                if ((stable < 3 || frames < 5) && frames < 40) window.requestAnimationFrame(restore);
+                attempts += 1;
+                // Les composants différés peuvent mettre quelques secondes à se monter.
+                if ((stable < 4 || attempts < 8) && attempts < 50) window.setTimeout(restore, 100);
                 else {
                     try { sessionStorage.removeItem(key); } catch { /* stockage indisponible */ }
                 }
             };
-            window.requestAnimationFrame(() => window.requestAnimationFrame(restore));
+            window.setTimeout(restore, 150);
         }
 
         return () => {
