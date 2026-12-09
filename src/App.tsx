@@ -15,6 +15,7 @@ const Timeline = lazy(() => import('./components/Timeline'));
 const Certifications = lazy(() => import('./components/Certifications'));
 const Events = lazy(() => import('./components/Events'));
 const Gallery = lazy(() => import('./components/Gallery'));
+const Reviews = lazy(() => import('./components/Reviews'));
 const Contact = lazy(() => import('./components/Contact'));
 const ProjectDetails = lazy(() => import('./components/ProjectDetails'));
 const SacruroDetails = lazy(() => import('./components/SacruroDetails'));
@@ -160,6 +161,7 @@ function AppContent() {
                     <DeferredSection minHeight={640}><Events /></DeferredSection>
                     <Project/>
                     <DeferredSection minHeight={640}><Gallery /></DeferredSection>
+                    <DeferredSection minHeight={560}><Reviews /></DeferredSection>
                     <DeferredSection minHeight={520}><Contact /></DeferredSection>
                 </FadeIn>
             )}
