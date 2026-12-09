@@ -27,6 +27,8 @@ const tr = {
   empty: { fr: 'Aucun avis publié pour le moment. Soyez le premier à donner le vôtre !', en: 'No published reviews yet. Be the first to leave one!', tr: 'Henüz yayınlanmış yorum yok. İlk yorumu siz yapın!', zh: '暂无已发布的评价，欢迎做第一个评价的人！', ru: 'Пока нет опубликованных отзывов. Станьте первым!' },
   average: { fr: 'Note moyenne', en: 'Average rating', tr: 'Ortalama puan', zh: '平均评分', ru: 'Средняя оценка' },
   count: { fr: 'avis', en: 'reviews', tr: 'yorum', zh: '条评价', ru: 'отзывов' },
+  showMore: { fr: 'Voir plus d’avis', en: 'See more reviews', tr: 'Daha fazla yorum gör', zh: '查看更多评价', ru: 'Показать больше отзывов' },
+  showLess: { fr: 'Voir moins', en: 'Show less', tr: 'Daha az göster', zh: '收起', ru: 'Показать меньше' },
   star: { fr: 'étoile(s) sur 5', en: 'out of 5 stars', tr: '5 üzerinden yıldız', zh: '星（满分5星）', ru: 'из 5 звёзд' },
 };
 
@@ -69,6 +71,7 @@ function Reviews() {
   const [status, setStatus] = useState('');
   const [ok, setOk] = useState(false);
   const [sending, setSending] = useState(false);
+  const [showAllReviews, setShowAllReviews] = useState(false);
 
   const average = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
 
@@ -125,7 +128,7 @@ function Reviews() {
                 <strong>{average.toFixed(1)}</strong> / 5 · {reviews.length} {t(tr.count)}
               </p>
               <ul className="rv-list">
-                {reviews.map((r) => (
+                {(showAllReviews ? reviews : reviews.slice(0, 3)).map((r) => (
                   <li key={r.id} className="rv-item">
                     <span className="rv-avatar" style={{ background: avatarColor(r.name) }} aria-hidden="true">{initialOf(r.name)}</span>
                     <div className="rv-content">
@@ -140,6 +143,16 @@ function Reviews() {
                   </li>
                 ))}
               </ul>
+              {reviews.length > 3 && (
+                <button
+                  type="button"
+                  className="rv-toggle"
+                  aria-expanded={showAllReviews}
+                  onClick={() => setShowAllReviews((current) => !current)}
+                >
+                  {showAllReviews ? t(tr.showLess) : t(tr.showMore)}
+                </button>
+              )}
             </>
           ) : (
             <p className="rv-empty">{t(tr.empty)}</p>
