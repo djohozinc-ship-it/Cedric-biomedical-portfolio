@@ -130,14 +130,17 @@ function AppContent() {
         } catch { /* stockage indisponible */ }
 
         let saveFrame = 0;
+        let restoring = saved > 0;
+        let finishTimer = 0;
         const savePosition = () => {
-            if (saveFrame) return;
+            if (restoring || saveFrame) return;
             saveFrame = window.requestAnimationFrame(() => {
                 saveFrame = 0;
                 try { sessionStorage.setItem(key, String(window.scrollY)); } catch { /* stockage indisponible */ }
             });
         };
         const saveImmediately = () => {
+            if (restoring) return;
             try { sessionStorage.setItem(key, String(window.scrollY)); } catch { /* stockage indisponible */ }
         };
 
@@ -150,21 +153,23 @@ function AppContent() {
         let resizeObserver: ResizeObserver | undefined;
         let cancelled = false;
 
+        const finishRestore = () => {
+            if (!restoring || Math.abs(window.scrollY - saved) > 2) return;
+            if (finishTimer) window.clearTimeout(finishTimer);
+            finishTimer = window.setTimeout(() => {
+                restoring = false;
+                resizeObserver?.disconnect();
+                try { sessionStorage.removeItem(key); } catch { /* stockage indisponible */ }
+            }, 800);
+        };
+
         const restorePosition = () => {
-            if (cancelled || saved <= 0) return;
+            if (cancelled || !restoring) return;
             window.scrollTo(0, saved);
             attempts += 1;
-            if (Math.abs(window.scrollY - saved) > 2 && attempts < 180) {
+            finishRestore();
+            if (restoring && attempts < 300) {
                 frame = window.requestAnimationFrame(restorePosition);
-            } else if (attempts >= 180) {
-                try { sessionStorage.removeItem(key); } catch { /* stockage indisponible */ }
-            } else {
-                // La position est atteinte : on conserve la valeur jusqu'à stabilisation de la page.
-                window.setTimeout(() => {
-                    if (cancelled) return;
-                    window.scrollTo(0, saved);
-                    try { sessionStorage.removeItem(key); } catch { /* stockage indisponible */ }
-                }, 700);
             }
         };
 
@@ -173,6 +178,7 @@ function AppContent() {
             window.dispatchEvent(new Event('portfolio:preload'));
             resizeObserver = new ResizeObserver(() => {
                 window.scrollTo(0, saved);
+                finishRestore();
             });
             resizeObserver.observe(document.body);
 
@@ -192,6 +198,7 @@ function AppContent() {
             cancelled = true;
             if (saveFrame) window.cancelAnimationFrame(saveFrame);
             if (frame) window.cancelAnimationFrame(frame);
+            if (finishTimer) window.clearTimeout(finishTimer);
             resizeObserver?.disconnect();
             saveImmediately();
             window.removeEventListener('scroll', savePosition);
