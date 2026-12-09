@@ -11,6 +11,9 @@ const publicUrl = process.env.PUBLIC_URL || '';
 const ALL = 'Tous';
 const PAGE_SIZE = 9;
 const srcOf = (item: GalleryItem) => `${publicUrl}/images/gallery/${item.file}`;
+// Version allégée (640 px de large) pour les vignettes ; l'originale sert à l'agrandissement.
+const thumbOf = (item: GalleryItem) => `${publicUrl}/images/gallery/thumbs/${item.file}`;
+const THUMB_W = 640;
 
 // Titre et description d'une photo dans la langue choisie (repli : français).
 // Hors français, la description pour lecteurs d'écran reprend le titre traduit.
@@ -53,7 +56,9 @@ function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
         <li ref={ref} className={`gl-item${visible ? ' is-visible' : ''}`} style={{ transitionDelay: `${(index % 3) * 90}ms`, ...(item.width && item.height ? { ['--r' as string]: item.width / item.height } : {}) } as React.CSSProperties}>
             <button type="button" className="gl-tile" onClick={onOpen} aria-label={`${t({ fr: 'Agrandir la photo', en: 'Enlarge photo', tr: 'Fotoğrafı büyüt', zh: '放大照片', ru: 'Увеличить фото' })} : ${title}`}>
                 <img
-                    src={srcOf(item)}
+                    src={item.width && item.width > THUMB_W ? thumbOf(item) : srcOf(item)}
+                    srcSet={item.width && item.width > THUMB_W ? `${thumbOf(item)} ${THUMB_W}w, ${srcOf(item)} ${item.width}w` : undefined}
+                    sizes="(max-width: 700px) 50vw, (max-width: 1200px) 33vw, 25vw"
                     alt={altOf(item, lang)}
                     width={item.width}
                     height={item.height}
