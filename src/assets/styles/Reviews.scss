@@ -109,15 +109,17 @@
   align-items: center;
   justify-content: center;
   margin: 0 0 28px;
-  padding: 10px 18px;
-  border: 1px solid rgba(127, 127, 127, 0.45);
-  border-radius: 999px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
   background: transparent;
-  color: inherit;
+  color: #8ab4f8;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
-  &:hover { background: rgba(127, 127, 127, 0.12); border-color: currentColor; }
+  transition: color 0.2s, opacity 0.2s;
+  &:hover { background: transparent; color: #aecbfa; text-decoration: underline; }
   &:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 3px; }
 }
+.light-mode #reviews .rv-toggle { color: #1967d2; }
+.light-mode #reviews .rv-toggle:hover { color: #174ea6; }
