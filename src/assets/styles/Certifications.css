@@ -222,3 +222,22 @@
   .certifications-container .cert-card.is-visible:hover { transform: none; }
   .cert-viewer, .cert-viewer-stage img { animation: none; }
 }
+
+/* La visionneuse est rendue dans document.body : elle ne peut pas hériter de .light-mode. */
+body[data-portfolio-theme="light"] .cert-viewer {
+  background: rgba(248, 249, 250, .97);
+  color: #0d1116;
+}
+body[data-portfolio-theme="light"] .cert-viewer .cert-viewer-count { color: rgba(13, 17, 22, .72); }
+body[data-portfolio-theme="light"] .cert-viewer .cert-viewer-btn {
+  border-color: rgba(13, 17, 22, .24);
+  background: rgba(13, 17, 22, .06);
+  color: #0d1116;
+}
+body[data-portfolio-theme="light"] .cert-viewer .cert-viewer-btn:hover {
+  background: rgba(13, 17, 22, .12);
+  border-color: rgba(13, 17, 22, .5);
+}
+body[data-portfolio-theme="light"] .cert-viewer .cert-viewer-title { color: #0d1116; }
+body[data-portfolio-theme="light"] .cert-viewer .cert-viewer-sub { color: rgba(13, 17, 22, .7); }
+body[data-portfolio-theme="light"] .cert-viewer .cert-viewer-kind { color: #5000ca; }
