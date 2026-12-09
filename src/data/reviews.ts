@@ -19,4 +19,11 @@ export const reviews: Review[] = [
       'Excellent portfolio, c’est vraiment impeccable. La présentation est claire, les projets sont bien expliqués et le design est très soigné. On sent un vrai travail de qualité. Un profil à suivre de près. Je recommande à 100 %.',
     date: { fr: 'Décembre 2026', en: 'December 2026', tr: 'Aralık 2026', zh: '2026年12月', ru: 'Декабрь 2026' },
   },
+  {
+    id: 'romiche-2026-12',
+    name: 'Romiche',
+    rating: 5,
+    comment: 'Excellent portfolio, bien organisé et riche en compétences. Je recommande fortement.',
+    date: { fr: 'Décembre 2026', en: 'December 2026', tr: 'Aralık 2026', zh: '2026年12月', ru: 'Декабрь 2026' },
+  },
 ];
