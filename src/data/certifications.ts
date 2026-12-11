@@ -55,6 +55,15 @@ export const certificationGroups: CertificationGroup[] = [
         image: 'aavico-test-mesure.jpg',
       },
       {
+        id: 'openlearn',
+        title: 'An introduction to electronics',
+        issuer: 'OpenLearn (The Open University)',
+        date: { fr: '26 août 2026', en: '26 August 2026', tr: '26 Ağustos 2026', zh: '2026年8月26日', ru: '26 августа 2026' },
+        year: 2026,
+        kind: { fr: 'Attestation de participation, cours de 10 h', en: 'Statement of participation, 10-hour course', tr: 'Katılım belgesi, 10 saatlik ders', zh: '参与证明，10学时课程', ru: 'Свидетельство об участии, курс 10 часов' },
+        image: 'openlearn-electronics.jpg',
+      },
+      {
         id: 'cefore',
         title: 'Formation en électronique et électrotechnique',
         issuer: 'CeFoRE SONON — Bohicon',
