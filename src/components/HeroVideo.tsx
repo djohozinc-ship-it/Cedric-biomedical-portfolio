@@ -18,6 +18,7 @@ const safePlay = (video: HTMLVideoElement): Promise<void> | undefined => {
 function HeroVideo() {
     const { t } = useLanguage();
     const videoRef = useRef<HTMLVideoElement>(null);
+    const bgRef = useRef<HTMLVideoElement>(null);
     const visibleRef = useRef(false);
     const [muted, setMuted] = useState(true);
 
@@ -84,6 +85,35 @@ function HeroVideo() {
         };
     }, [enableSound, startMuted]);
 
+    // Fond flou : une copie muette de la vidéo, synchronisée avec la vidéo principale, qui remplit les bandes
+    // latérales sur grand écran. Sur téléphone la vidéo occupe déjà toute la largeur : le fond reste à l'arrêt.
+    useEffect(() => {
+        const main = videoRef.current;
+        const bg = bgRef.current;
+        if (!main || !bg) return;
+        const wide = typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 901px)') : null;
+        bg.muted = true;
+        const sync = () => {
+            if (!wide?.matches) { bg.pause(); return; }
+            // Le fichier n'est chargé que sur grand écran, et seulement une fois la vidéo principale prête.
+            if (!bg.getAttribute('src') && main.readyState >= 1) { bg.src = VIDEO_SRC; bg.load(); }
+            if (Math.abs(bg.currentTime - main.currentTime) > 0.4) {
+                try { bg.currentTime = main.currentTime; } catch { /* métadonnées pas encore chargées */ }
+            }
+            if (main.paused) bg.pause();
+            else (safePlay(bg) ?? Promise.resolve()).catch(() => { /* ignoré : simple décor */ });
+        };
+        const events = ['play', 'pause', 'seeked', 'timeupdate', 'loadedmetadata'] as const;
+        events.forEach((e) => main.addEventListener(e, sync));
+        wide?.addEventListener?.('change', sync);
+        sync();
+        return () => {
+            events.forEach((e) => main.removeEventListener(e, sync));
+            wide?.removeEventListener?.('change', sync);
+            bg.pause();
+        };
+    }, []);
+
     const toggleSound = (event: React.MouseEvent) => {
         event.stopPropagation();
         const video = videoRef.current;
@@ -94,6 +124,17 @@ function HeroVideo() {
 
     return (
         <div className="hero-video">
+            <video
+                ref={bgRef}
+                className="hero-video-bg"
+                muted
+                loop
+                playsInline
+                preload="none"
+                tabIndex={-1}
+                aria-hidden="true"
+                disablePictureInPicture
+            />
             <video
                 ref={videoRef}
                 src={VIDEO_SRC}

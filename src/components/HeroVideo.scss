@@ -8,7 +8,20 @@
   background: #000;
   overflow: hidden;
 
-  video {
+  // Fond flou et assombri derrière la vidéo (grand écran uniquement) : plus de bandes noires.
+  .hero-video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(36px) brightness(.55) saturate(1.1);
+    transform: scale(1.15);
+    display: none;
+  }
+
+  video:not(.hero-video-bg) {
+    position: relative;
     display: block;
     width: 100%;
     height: 100%;
@@ -43,6 +56,10 @@
 @keyframes hero-sound-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .45); }
   50% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+}
+
+@media (min-width: 901px) {
+  .hero-video .hero-video-bg { display: block; }
 }
 
 @media (max-width: 700px) {
