@@ -4,6 +4,8 @@
   // La vidéo est au format portrait (9:16) et n'est jamais rognée : sur téléphone elle occupe toute la largeur,
   // sur grand écran elle est limitée à 85 % de la hauteur de l'écran (bandes noires sur les côtés).
   height: min(177.78vw, 85vh);
+  // Sur téléphone : format 4:5 au lieu de l'écran entier, cadré sur le haut pour garder le visage.
+  @media (max-width: 900px) { height: min(125vw, 68vh); }
   min-height: 200px;
   background: #000;
   overflow: hidden;
@@ -26,6 +28,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    @media (max-width: 900px) { object-fit: cover; object-position: center top; }
     pointer-events: none; // aucun contrôle natif, aucune barre de lecture
   }
 }
