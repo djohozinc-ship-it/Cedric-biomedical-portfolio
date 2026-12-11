@@ -2,14 +2,14 @@ import { Tr } from '../i18n/LanguageContext';
 
 export type Certification = {
   id: string;
-  title: string;          // intitulé du document (ou de la formation qu'il atteste)
+  title: string;
   issuer: string;
-  date?: Tr;              // absent si le document ne porte pas de date
-  year?: number;          // idem : sert au badge d'année et à la période du bandeau de chiffres
+  date?: Tr;
+  year?: number;
   kind: Tr;
-  details?: Tr;           // contenu de la formation, tel qu'il figure sur le document
-  featured?: boolean;     // affiché en grande carte, en tête de son groupe
-  image?: string;         // aperçu dans public/images/certifications/
+  details?: Tr;
+  featured?: boolean;
+  image?: string;
 };
 
 export type CertificationGroup = { id: string; label: Tr; items: Certification[] };
@@ -22,9 +22,12 @@ export const certificationGroups: CertificationGroup[] = [
     label: { fr: 'Défis et hackathons', en: 'Challenges and hackathons', tr: 'Yarışmalar ve hackathonlar', zh: '挑战赛与黑客松', ru: 'Конкурсы и хакатоны' },
     items: [
       {
-        id: 'nasa-space-apps', title: 'NASA Space Apps Challenge — Galactic Problem Solver', issuer: 'NASA Space Apps Challenge',
+        id: 'nasa-space-apps',
+        title: 'NASA Space Apps Challenge — Galactic Problem Solver',
+        issuer: 'NASA Space Apps Challenge',
         date: { fr: '14–15 novembre 2026', en: '14–15 November 2026', tr: '14–15 Kasım 2026', zh: '2026年11月14日至15日', ru: '14–15 ноября 2026' },
-        year: 2026, featured: true,
+        year: 2026,
+        featured: true,
         kind: { fr: 'Certificat de participation', en: 'Certificate of participation', tr: 'Katılım sertifikası', zh: '参与证书', ru: 'Сертификат участника' },
         image: 'nasa-space-apps-2026.jpg',
       },
@@ -35,9 +38,12 @@ export const certificationGroups: CertificationGroup[] = [
     label: { fr: 'Électronique et électrotechnique', en: 'Electronics and electrical engineering', tr: 'Elektronik ve elektroteknik', zh: '电子与电气技术', ru: 'Электроника и электротехника' },
     items: [
       {
-        id: 'aavico-test-mesure', title: 'Équipement d’essai et de mesure', issuer: 'AAVICO Académie',
+        id: 'aavico-test-mesure',
+        title: 'Équipement d’essai et de mesure',
+        issuer: 'AAVICO Académie',
         date: { fr: '7 décembre 2026', en: '7 December 2026', tr: '7 Aralık 2026', zh: '2026年12月7日', ru: '7 декабря 2026' },
-        year: 2026, featured: true,
+        year: 2026,
+        featured: true,
         kind: { fr: 'Certificat d’achèvement, cours débutant de 3 h', en: 'Certificate of completion, 3-hour beginner course', tr: 'Tamamlama sertifikası, 3 saatlik başlangıç dersi', zh: '结业证书，3小时入门课程', ru: 'Сертификат о прохождении, начальный курс 3 часа' },
         details: {
           fr: '20 leçons terminées, 5 évaluations sur 5 réussies, score moyen de 96 %.',
@@ -48,12 +54,10 @@ export const certificationGroups: CertificationGroup[] = [
         },
         image: 'aavico-test-mesure.jpg',
       },
-        year: 2026,
-        kind: { fr: 'Attestation de participation, cours de 10 h', en: 'Statement of participation, 10-hour course', tr: 'Katılım belgesi, 10 saatlik ders', zh: '参与证明，10学时课程', ru: 'Свидетельство об участии, курс 10 часов' },
-        image: 'openlearn-electronics.jpg',
-      },
       {
-        id: 'cefore', title: 'Formation en électronique et électrotechnique', issuer: 'CeFoRE SONON — Bohicon',
+        id: 'cefore',
+        title: 'Formation en électronique et électrotechnique',
+        issuer: 'CeFoRE SONON — Bohicon',
         date: { fr: '5 – 31 juillet 2021', en: '5 – 31 July 2021', tr: '5 – 31 Temmuz 2021', zh: '2021年7月5日至31日', ru: '5 – 31 июля 2021' },
         year: 2021,
         kind: { fr: 'Attestation de fin de formation', en: 'Training completion certificate', tr: 'Eğitim tamamlama belgesi', zh: '培训结业证明', ru: 'Свидетельство об окончании обучения' },
@@ -70,25 +74,27 @@ export const certificationGroups: CertificationGroup[] = [
   },
   {
     id: 'ai-data',
-    label: { fr: 'Intelligence artificielle et données', en: 'Artificial intelligence and data', tr: 'Yapay zekâ ve veri', zh: '人工智能与数据', ru: 'Искусственный интеллект и данные' },
+    label: { fr: 'Technologies et traitement des données', en: 'Technology and data processing', tr: 'Teknoloji ve veri işleme', zh: '技术与数据处理', ru: 'Технологии и обработка данных' },
     items: [
       {
-        id: 'edge-ai', title: 'Edge AI', issuer: 'Edge Impulse',
+        id: 'edge-ai',
+        title: 'Edge AI',
+        issuer: 'Edge Impulse',
         date: { fr: '25 septembre 2026', en: '25 September 2026', tr: '25 Eylül 2026', zh: '2026年9月25日', ru: '25 сентября 2026' },
-        year: 2026, featured: true, kind: certificate, image: 'edge-impulse-edge-ai.jpg',
-      },
         year: 2026,
-        kind: { fr: 'Attestation de réussite', en: 'Certificate of achievement', tr: 'Başarı belgesi', zh: '结业合格证明', ru: 'Свидетельство об успешном прохождении' },
-        image: 'force-n-ia.jpg',
-      },
-        year: 2026, kind: certificate, image: 'sololearn-prompt-engineering.jpg',
-      },
-        year: 2026, kind: certificate, image: 'sololearn-visualize-data.jpg',
+        featured: true,
+        kind: certificate,
+        image: 'edge-impulse-edge-ai.jpg',
       },
       {
-        id: 'matlab', title: 'MATLAB Onramp', issuer: 'MathWorks',
+        id: 'matlab',
+        title: 'MATLAB Onramp',
+        issuer: 'MathWorks',
         date: { fr: '2 février 2026', en: '2 February 2026', tr: '2 Şubat 2026', zh: '2026年2月2日', ru: '2 февраля 2026' },
-        year: 2026, featured: true, kind: certificate, image: 'mathworks-matlab-onramp.jpg',
+        year: 2026,
+        featured: true,
+        kind: certificate,
+        image: 'mathworks-matlab-onramp.jpg',
       },
     ],
   },
