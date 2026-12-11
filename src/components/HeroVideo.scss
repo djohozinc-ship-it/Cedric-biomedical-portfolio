@@ -1,9 +1,9 @@
 .hero-video {
   position: relative;
   width: 100%;
-  // La vidéo garde son format 16:9 : jamais rognée, quelle que soit la taille de la fenêtre.
-  // Sur un écran très large, elle est limitée à 85 % de la hauteur de l'écran (bandes noires sur les côtés).
-  height: min(56.25vw, 85vh);
+  // La vidéo est au format portrait (9:16) et n'est jamais rognée : sur téléphone elle occupe toute la largeur,
+  // sur grand écran elle est limitée à 85 % de la hauteur de l'écran (bandes noires sur les côtés).
+  height: min(177.78vw, 85vh);
   min-height: 200px;
   background: #000;
   overflow: hidden;
