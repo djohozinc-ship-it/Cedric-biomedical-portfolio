@@ -37,7 +37,7 @@ export const certificationGroups: CertificationGroup[] = [
       {
         id: 'aavico-test-mesure', title: 'Équipement d’essai et de mesure', issuer: 'AAVICO Académie',
         date: { fr: '7 décembre 2026', en: '7 December 2026', tr: '7 Aralık 2026', zh: '2026年12月7日', ru: '7 декабря 2026' },
-        year: 2026,
+        year: 2026, featured: true,
         kind: { fr: 'Certificat d’achèvement, cours débutant de 3 h', en: 'Certificate of completion, 3-hour beginner course', tr: 'Tamamlama sertifikası, 3 saatlik başlangıç dersi', zh: '结业证书，3小时入门课程', ru: 'Сертификат о прохождении, начальный курс 3 часа' },
         details: {
           fr: '20 leçons terminées, 5 évaluations sur 5 réussies, score moyen de 96 %.',
@@ -48,9 +48,6 @@ export const certificationGroups: CertificationGroup[] = [
         },
         image: 'aavico-test-mesure.jpg',
       },
-      {
-        id: 'openlearn', title: 'An introduction to electronics', issuer: 'OpenLearn (The Open University)',
-        date: { fr: '26 août 2026', en: '26 August 2026', tr: '26 Ağustos 2026', zh: '2026年8月26日', ru: '26 августа 2026' },
         year: 2026,
         kind: { fr: 'Attestation de participation, cours de 10 h', en: 'Statement of participation, 10-hour course', tr: 'Katılım belgesi, 10 saatlik ders', zh: '参与证明，10学时课程', ru: 'Свидетельство об участии, курс 10 часов' },
         image: 'openlearn-electronics.jpg',
@@ -78,32 +75,21 @@ export const certificationGroups: CertificationGroup[] = [
       {
         id: 'edge-ai', title: 'Edge AI', issuer: 'Edge Impulse',
         date: { fr: '25 septembre 2026', en: '25 September 2026', tr: '25 Eylül 2026', zh: '2026年9月25日', ru: '25 сентября 2026' },
-        year: 2026, kind: certificate, image: 'edge-impulse-edge-ai.jpg',
+        year: 2026, featured: true, kind: certificate, image: 'edge-impulse-edge-ai.jpg',
       },
-      {
-        id: 'force-n', title: 'Intelligence Artificielle pour tous', issuer: 'Programme FORCE-N',
-        date: { fr: 'Août 2026', en: 'August 2026', tr: 'Ağustos 2026', zh: '2026年8月', ru: 'Август 2026' },
         year: 2026,
         kind: { fr: 'Attestation de réussite', en: 'Certificate of achievement', tr: 'Başarı belgesi', zh: '结业合格证明', ru: 'Свидетельство об успешном прохождении' },
         image: 'force-n-ia.jpg',
       },
-      {
-        id: 'prompt', title: 'Prompt Engineering', issuer: 'Sololearn',
-        date: { fr: '15 mars 2026', en: '15 March 2026', tr: '15 Mart 2026', zh: '2026年3月15日', ru: '15 марта 2026' },
         year: 2026, kind: certificate, image: 'sololearn-prompt-engineering.jpg',
       },
-      {
-        id: 'dataviz', title: 'Visualize Your Data', issuer: 'Sololearn',
-        date: { fr: '15 mars 2026', en: '15 March 2026', tr: '15 Mart 2026', zh: '2026年3月15日', ru: '15 марта 2026' },
         year: 2026, kind: certificate, image: 'sololearn-visualize-data.jpg',
       },
       {
         id: 'matlab', title: 'MATLAB Onramp', issuer: 'MathWorks',
         date: { fr: '2 février 2026', en: '2 February 2026', tr: '2 Şubat 2026', zh: '2026年2月2日', ru: '2 февраля 2026' },
-        year: 2026, kind: certificate, image: 'mathworks-matlab-onramp.jpg',
+        year: 2026, featured: true, kind: certificate, image: 'mathworks-matlab-onramp.jpg',
       },
-      { id: 'fluency-framework', title: 'AI Fluency: Framework & Foundations', issuer: 'Anthropic', kind: certificate, image: 'anthropic-ai-fluency-framework.jpg' },
-      { id: 'fluency-students', title: 'AI Fluency for students', issuer: 'Anthropic', kind: certificate, image: 'anthropic-ai-fluency-students.jpg' },
     ],
   },
 ];
