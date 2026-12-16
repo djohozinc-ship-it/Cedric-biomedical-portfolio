@@ -171,12 +171,28 @@ function Project() {
         if (savedPosition === null) return;
         const position = Number(savedPosition);
         if (!Number.isFinite(position)) return;
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                window.scrollTo({ top: position, left: 0, behavior: 'auto' });
-                try { sessionStorage.removeItem('projects-scroll-position'); } catch { /* ignore */ }
-            });
+
+        let frame = 0;
+        const restore = () => window.scrollTo({ top: position, left: 0, behavior: 'auto' });
+        // Les sections différées et leurs images peuvent encore modifier la hauteur après le retour.
+        // On réapplique la position à chaque changement de taille, puis on termine après le rendu.
+        const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(restore) : null;
+        observer?.observe(document.body);
+        frame = requestAnimationFrame(() => {
+            restore();
+            frame = requestAnimationFrame(restore);
         });
+        const cleanupTimer = window.setTimeout(() => {
+            restore();
+            observer?.disconnect();
+            try { sessionStorage.removeItem('projects-scroll-position'); } catch { /* ignore */ }
+        }, 1600);
+
+        return () => {
+            if (frame) cancelAnimationFrame(frame);
+            window.clearTimeout(cleanupTimer);
+            observer?.disconnect();
+        };
     }, []);
 
     // On mémorise la position pour la retrouver au retour depuis la fiche.
