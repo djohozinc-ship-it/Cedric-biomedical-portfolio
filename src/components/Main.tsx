@@ -2,6 +2,7 @@ import React from "react";
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { scrollToSection } from '../utils/scrollToSection';
 import '../assets/styles/Main.scss';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -57,6 +58,10 @@ function Main() {
             </button>
             <a className="hero-btn hero-btn-email" href="mailto:djohozinc@gmail.com">
               {t({ fr: 'Écrire un e-mail', en: 'Send an email', tr: 'E-posta gönder', zh: '发送电子邮件', ru: 'Написать по электронной почте' })}
+            </a>
+            <a className="hero-btn hero-btn-whatsapp" href="https://wa.me/2290164834924" target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon />
+              {t({ fr: 'WhatsApp', en: 'WhatsApp', tr: 'WhatsApp', zh: 'WhatsApp', ru: 'WhatsApp' })}
             </a>
           </div>
 
