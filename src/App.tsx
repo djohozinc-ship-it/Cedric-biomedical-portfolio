@@ -231,8 +231,23 @@ function AppContent() {
 
     useEffect(() => {
         const onHashChange = () => {
-            setHash(window.location.hash);
-            window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+            const nextHash = window.location.hash;
+            setHash(nextHash);
+
+            // Au retour d'une fiche projet, Project restaure la position mémorisée.
+            // Ne pas lancer le défilement vers le haut, qui entrerait en conflit avec cette restauration.
+            let returningToProjects = false;
+            if (!nextHash.startsWith('#/project/')) {
+                try {
+                    returningToProjects = sessionStorage.getItem('projects-scroll-position') !== null;
+                } catch { /* stockage indisponible */ }
+            }
+
+            if (returningToProjects) {
+                window.dispatchEvent(new Event('portfolio:preload'));
+            } else {
+                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+            }
         };
         window.addEventListener('hashchange', onHashChange);
         return () => window.removeEventListener('hashchange', onHashChange);
