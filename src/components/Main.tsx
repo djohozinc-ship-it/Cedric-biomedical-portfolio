@@ -39,11 +39,11 @@ function Main() {
 
           <p>
             {t({
-              fr: 'Maintenance biomédicale • Installation et mise en service • Instrumentation • Conception et prototypage de dispositifs médicaux',
-              en: 'Biomedical maintenance • Installation and commissioning • Instrumentation • Medical device design and prototyping',
-              tr: 'Biyomedikal bakım • Kurulum ve devreye alma • Enstrümantasyon • Tıbbi cihaz tasarımı ve prototipleme',
-              zh: '生物医学设备维护 • 安装与调试 • 生物医学仪器 • 医疗设备设计与原型开发',
-              ru: 'Биомедицинское обслуживание • Установка и ввод в эксплуатацию • Приборостроение • Проектирование и прототипирование медицинских устройств'
+              fr: 'Technicien en Maintenance Biomédicale et Hospitalière • Systèmes biomédicaux intelligents • Instrumentation Biomédicale • Technologies embarquées',
+              en: 'Biomedical and Hospital Maintenance Technician • Intelligent Biomedical Systems • Biomedical Instrumentation • Embedded Technologies',
+              tr: 'Biyomedikal ve Hastane Bakım Teknisyeni • Akıllı Biyomedikal Sistemler • Biyomedikal Enstrümantasyon • Gömülü Teknolojiler',
+              zh: '生物医学与医院设备维护技术员 • 智能生物医学系统 • 生物医学仪器 • 嵌入式技术',
+              ru: 'Техник по биомедицинскому и больничному обслуживанию • Интеллектуальные биомедицинские системы • Биомедицинское приборостроение • Встраиваемые технологии'
             })}
           </p>
 
@@ -56,9 +56,6 @@ function Main() {
             <button type="button" className="hero-btn" onClick={() => scrollToSection('contact')}>
               {t({ fr: 'Me contacter', en: 'Contact me', tr: 'Bana ulaşın', zh: '联系我', ru: 'Связаться со мной' })}
             </button>
-            <a className="hero-btn hero-btn-email" href="mailto:djohozinc@gmail.com">
-              {t({ fr: 'Écrire un e-mail', en: 'Send an email', tr: 'E-posta gönder', zh: '发送电子邮件', ru: 'Написать по электронной почте' })}
-            </a>
             <a className="hero-btn hero-btn-whatsapp" href="https://wa.me/2290164834924" target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon />
               {t({ fr: 'WhatsApp', en: 'WhatsApp', tr: 'WhatsApp', zh: 'WhatsApp', ru: 'WhatsApp' })}
