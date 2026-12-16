@@ -20,11 +20,15 @@ const ProjectDetails = lazy(() => import('./components/ProjectDetails'));
 const SacruroDetails = lazy(() => import('./components/SacruroDetails'));
 const PPGComputerVisionDetails = lazy(() => import('./components/PPGComputerVisionDetails'));
 
-function DeferredSection({ children, minHeight = 320 }: { children: React.ReactNode; minHeight?: number }) {
+function DeferredSection({ children, minHeight = 320, forceLoad = false }: { children: React.ReactNode; minHeight?: number; forceLoad?: boolean }) {
     const ref = useRef<HTMLDivElement>(null);
     const [shouldLoad, setShouldLoad] = useState(false);
 
     useEffect(() => {
+        if (forceLoad) {
+            setShouldLoad(true);
+            return;
+        }
         const element = ref.current;
         // Le menu demande de tout charger avant de défiler vers une section encore absente du DOM.
         const forceLoad = () => setShouldLoad(true);
@@ -44,7 +48,7 @@ function DeferredSection({ children, minHeight = 320 }: { children: React.ReactN
             observer.disconnect();
             window.removeEventListener('portfolio:preload', forceLoad);
         };
-    }, []);
+    }, [forceLoad]);
 
     return <div ref={ref} style={{ minHeight: shouldLoad ? undefined : minHeight }}>{shouldLoad && <Suspense fallback={null}>{children}</Suspense>}</div>;
 }
@@ -115,6 +119,7 @@ function AppContent() {
         }
     });
     const [hash, setHash] = useState(window.location.hash);
+    const [preloadDeferredSections, setPreloadDeferredSections] = useState(false);
 
     // Enregistre continuellement la position et la restaure après le montage des sections différées.
     useEffect(() => {
@@ -231,8 +236,24 @@ function AppContent() {
 
     useEffect(() => {
         const onHashChange = () => {
-            setHash(window.location.hash);
-            window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+            const nextHash = window.location.hash;
+            setHash(nextHash);
+
+            // Au retour d'une fiche projet, Project restaure la position mémorisée.
+            // Ne pas lancer le défilement vers le haut, qui entrerait en conflit avec cette restauration.
+            let returningToProjects = false;
+            if (!nextHash.startsWith('#/project/')) {
+                try {
+                    returningToProjects = sessionStorage.getItem('projects-scroll-position') !== null;
+                } catch { /* stockage indisponible */ }
+            }
+
+            if (returningToProjects) {
+                // Forcer le montage des sections différées avant de restaurer le scroll.
+                setPreloadDeferredSections(true);
+            } else {
+                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+            }
         };
         window.addEventListener('hashchange', onHashChange);
         return () => window.removeEventListener('hashchange', onHashChange);
@@ -249,13 +270,13 @@ function AppContent() {
                 <FadeIn transitionDuration={700}>
                     <HeroVideo />
                     <Main/>
-                    <DeferredSection minHeight={520}><Expertise /></DeferredSection>
-                    <DeferredSection minHeight={620}><Timeline /></DeferredSection>
-                    <DeferredSection minHeight={640}><Certifications /></DeferredSection>
-                    <DeferredSection minHeight={640}><Events /></DeferredSection>
+                    <DeferredSection minHeight={520}><Expertise forceLoad={preloadDeferredSections} /></DeferredSection>
+                    <DeferredSection minHeight={620}><Timeline forceLoad={preloadDeferredSections} /></DeferredSection>
+                    <DeferredSection minHeight={640}><Certifications forceLoad={preloadDeferredSections} /></DeferredSection>
+                    <DeferredSection minHeight={640}><Events forceLoad={preloadDeferredSections} /></DeferredSection>
                     <Project/>
-                    <DeferredSection minHeight={640}><Gallery /></DeferredSection>
-                    <DeferredSection minHeight={520}><Contact /></DeferredSection>
+                    <DeferredSection minHeight={640}><Gallery forceLoad={preloadDeferredSections} /></DeferredSection>
+                    <DeferredSection minHeight={520}><Contact forceLoad={preloadDeferredSections} /></DeferredSection>
                 </FadeIn>
             )}
             <Footer />
