@@ -255,3 +255,18 @@
         width: 100%;
     }
 }
+
+
+/* Contact direct : un lien e-mail visible dès la page d'accueil. */
+.about-section .content .hero-btn-email {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.about-section .content .hero-btn-email:hover,
+.about-section .content .hero-btn-email:focus-visible {
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+}
