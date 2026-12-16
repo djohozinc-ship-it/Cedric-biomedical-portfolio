@@ -26,7 +26,7 @@ function Timeline() {
             iconStyle={{ background: '#5000ca', color: 'rgb(39, 40, 34)' }}
             icon={<FontAwesomeIcon icon={faBriefcase} />}
           >
-            <h3 className="vertical-timeline-element-title">{t({ fr: `Bénévolat — Centre Hospitalier Départemental du Zou`, en: `Volunteer — Zou Departmental Hospital Centre (CHD-Zou)`, tr: `Gönüllü — Zou Bölge Hastane Merkezi (CHD-Zou)`, zh: `志愿者 — 祖省省级医院中心（CHD-Zou）`, ru: `Волонтёр — Департаментский больничный центр Зу (CHD-Zou)` })}</h3>
+            <h3 className="vertical-timeline-element-title">{t({ fr: `Stagiaire Professionnel — Centre Hospitalier Départemental du Zou`, en: `Volunteer — Zou Departmental Hospital Centre (CHD-Zou)`, tr: `Gönüllü — Zou Bölge Hastane Merkezi (CHD-Zou)`, zh: `志愿者 — 祖省省级医院中心（CHD-Zou）`, ru: `Волонтёр — Департаментский больничный центр Зу (CHD-Zou)` })}</h3>
             <h4 className="vertical-timeline-element-subtitle">{t({ fr: `Direction des Équipements et de la Maintenance`, en: `Directorate of Equipment and Maintenance`, tr: `Ekipman ve Bakım Müdürlüğü`, zh: `设备与维护管理处`, ru: `Дирекция оборудования и технического обслуживания` })}</h4>
             <p>
               {t({
