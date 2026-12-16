@@ -270,13 +270,13 @@ function AppContent() {
                 <FadeIn transitionDuration={700}>
                     <HeroVideo />
                     <Main/>
-                    <DeferredSection minHeight={520}><Expertise forceLoad={preloadDeferredSections} /></DeferredSection>
-                    <DeferredSection minHeight={620}><Timeline forceLoad={preloadDeferredSections} /></DeferredSection>
-                    <DeferredSection minHeight={640}><Certifications forceLoad={preloadDeferredSections} /></DeferredSection>
-                    <DeferredSection minHeight={640}><Events forceLoad={preloadDeferredSections} /></DeferredSection>
+                    <DeferredSection minHeight={520} forceLoad={preloadDeferredSections}><Expertise /></DeferredSection>
+                    <DeferredSection minHeight={620} forceLoad={preloadDeferredSections}><Timeline /></DeferredSection>
+                    <DeferredSection minHeight={640} forceLoad={preloadDeferredSections}><Certifications /></DeferredSection>
+                    <DeferredSection minHeight={640} forceLoad={preloadDeferredSections}><Events /></DeferredSection>
                     <Project/>
-                    <DeferredSection minHeight={640}><Gallery forceLoad={preloadDeferredSections} /></DeferredSection>
-                    <DeferredSection minHeight={520}><Contact forceLoad={preloadDeferredSections} /></DeferredSection>
+                    <DeferredSection minHeight={640} forceLoad={preloadDeferredSections}><Gallery /></DeferredSection>
+                    <DeferredSection minHeight={520} forceLoad={preloadDeferredSections}><Contact /></DeferredSection>
                 </FadeIn>
             )}
             <Footer />
