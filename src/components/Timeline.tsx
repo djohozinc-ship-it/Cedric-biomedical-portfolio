@@ -26,7 +26,7 @@ function Timeline() {
             iconStyle={{ background: '#5000ca', color: 'rgb(39, 40, 34)' }}
             icon={<FontAwesomeIcon icon={faBriefcase} />}
           >
-            <h3 className="vertical-timeline-element-title">{t({ fr: `Stagiaire Professionnel — Centre Hospitalier Départemental du Zou`, en: `Volunteer — Zou Departmental Hospital Centre (CHD-Zou)`, tr: `Gönüllü — Zou Bölge Hastane Merkezi (CHD-Zou)`, zh: `志愿者 — 祖省省级医院中心（CHD-Zou）`, ru: `Волонтёр — Департаментский больничный центр Зу (CHD-Zou)` })}</h3>
+            <h3 className="vertical-timeline-element-title">{t({ fr: `Stagiaire Professionnel — Centre Hospitalier Départemental du Zou`, en: `Professional Intern — Zou Departmental Hospital Centre (CHD-Zou)`, tr: `Profesyonel Stajyer — Zou Bölge Hastane Merkezi (CHD-Zou)`, zh: `专业实习生 — 祖省省级医院中心（CHD-Zou）`, ru: `Профессиональный стажёр — Департаментский больничный центр Зу (CHD-Zou)` })}</h3>
             <h4 className="vertical-timeline-element-subtitle">{t({ fr: `Direction des Équipements et de la Maintenance`, en: `Directorate of Equipment and Maintenance`, tr: `Ekipman ve Bakım Müdürlüğü`, zh: `设备与维护管理处`, ru: `Дирекция оборудования и технического обслуживания` })}</h4>
             <p>
               {t({
@@ -90,11 +90,11 @@ function Timeline() {
             <h4 className="vertical-timeline-element-subtitle">{t({ fr: `Service de la Maintenance des équipements`, en: `Equipment Maintenance Department`, tr: `Ekipman Bakım Birimi`, zh: `设备维护部门`, ru: `Служба технического обслуживания оборудования` })}</h4>
             <p>
               {t({
-                fr: `Participation aux activités de maintenance préventive et corrective et à l’installation de dispositifs médicaux.`,
-                en: `Taking part in preventive and corrective maintenance and in the installation of medical devices.`,
-                tr: `Önleyici ve düzeltici bakım faaliyetlerine ve tıbbi cihaz kurulumuna katılım.`,
-                zh: `参与预防性与纠正性维护以及医疗设备安装。`,
-                ru: `Участие в профилактическом и корректирующем обслуживании и монтаже медицинских изделий.`
+                fr: `Participation aux activités de maintenance préventive et corrective et à l’installation de dispositifs médicaux. Observation et découverte du milieu hospitalier et du fonctionnement du service de maintenance.`,
+                en: `Taking part in preventive and corrective maintenance and in the installation of medical devices. Observing and discovering the hospital environment and how the maintenance department operates.`,
+                tr: `Önleyici ve düzeltici bakım faaliyetlerine ve tıbbi cihaz kurulumuna katılım. Hastane ortamının ve bakım biriminin işleyişinin gözlemlenmesi ve tanınması.`,
+                zh: `参与预防性与纠正性维护以及医疗设备安装；观察并了解医院环境及设备维护部门的运作。`,
+                ru: `Участие в профилактическом и корректирующем обслуживании и монтаже медицинских изделий. Наблюдение и знакомство с больничной средой и работой службы технического обслуживания.`
               })}
             </p>
           </VerticalTimelineElement>
