@@ -321,3 +321,11 @@
         transform: none;
     }
 }
+
+
+/* Descriptions justifiées pour toutes les cartes et résumés de projets. */
+.projects-container .pj-summary,
+.projects-container .pj-row .pj-row-summary {
+    text-align: justify;
+    text-justify: inter-word;
+}
