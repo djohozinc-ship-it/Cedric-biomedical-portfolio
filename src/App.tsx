@@ -31,11 +31,11 @@ function DeferredSection({ children, minHeight = 320, forceLoad = false }: { chi
         }
         const element = ref.current;
         // Le menu demande de tout charger avant de défiler vers une section encore absente du DOM.
-        const forceLoad = () => setShouldLoad(true);
-        window.addEventListener('portfolio:preload', forceLoad);
+        const preloadSections = () => setShouldLoad(true);
+        window.addEventListener('portfolio:preload', preloadSections);
         if (!element || typeof IntersectionObserver === 'undefined') {
             setShouldLoad(true);
-            return () => window.removeEventListener('portfolio:preload', forceLoad);
+            return () => window.removeEventListener('portfolio:preload', preloadSections);
         }
         const observer = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting) {
@@ -46,7 +46,7 @@ function DeferredSection({ children, minHeight = 320, forceLoad = false }: { chi
         observer.observe(element);
         return () => {
             observer.disconnect();
-            window.removeEventListener('portfolio:preload', forceLoad);
+            window.removeEventListener('portfolio:preload', preloadSections);
         };
     }, [forceLoad]);
 
